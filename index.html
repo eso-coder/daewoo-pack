@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAEWOO PACK — Premium Qadoqlash Ishlab Chiqaruvchisi</title>
+    <meta name="description" content="O'zbekistonning yetakchi qadoqlash ishlab chiqaruvchisi. UzBat, Pepsi va 50+ yirik kompaniyalar uchun premium qadoqlash yechimlari. Toshkent, O'zbekiston.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           CUSTOM PROPERTIES
+        ============================================================ */
+        :root {
+            --bg:        #0D1B2A;
+            --bg-2:      #0a1622;
+            --bg-card:   #132030;
+            --gold:      #E8A020;
+            --gold-dim:  rgba(232, 160, 32, 0.18);
+            --gold-line: rgba(232, 160, 32, 0.25);
+            --cream:     #F4F1EC;
+            --muted:     rgba(244, 241, 236, 0.55);
+            --white:     #ffffff;
+            --shadow:    0 20px 60px rgba(0,0,0,0.5);
+            --t:         0.3s ease;
+            --font-h:    'Bebas Neue', cursive;
+            --font-b:    'Nunito', sans-serif;
+        }
+
+        /* ============================================================
+           RESET & BASE
+        ============================================================ */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: var(--font-b);
+            background: var(--bg);
+            color: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { font-family: inherit; cursor: pointer; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        /* ============================================================
+           TYPOGRAPHY UTILITIES
+        ============================================================ */
+        .section-tag {
+            display: inline-block;
+            color: var(--gold);
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: .75rem;
+        }
+
+        .section-title {
+            font-family: var(--font-h);
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            color: var(--white);
+            letter-spacing: 2px;
+            line-height: 1.05;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            font-size: .95rem;
+            margin-top: .9rem;
+            max-width: 520px;
+        }
+
+        .section-header { margin-bottom: 3.5rem; }
+        .section-header.centered { text-align: center; }
+        .section-header.centered .section-sub { margin-left: auto; margin-right: auto; }
+
+        /* ============================================================
+           BUTTONS
+        ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: .85rem 2.2rem;
+            font-family: var(--font-b);
+            font-weight: 800;
+            font-size: .9rem;
+            letter-spacing: .5px;
+            border-radius: 3px;
+            border: 2px solid transparent;
+            transition: var(--t);
+            white-space: nowrap;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--bg);
+            border-color: var(--gold);
+        }
+        .btn-gold:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(232,160,32,.35);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--cream);
+            border-color: rgba(244,241,236,.35);
+        }
+        .btn-ghost:hover {
+            border-color: var(--cream);
+            transform: translateY(-3px);
+        }
+
+        .btn-dark {
+            background: var(--bg);
+            color: var(--white);
+            border-color: var(--bg);
+        }
+        .btn-dark:hover {
+            background: transparent;
+            color: var(--bg);
+            box-shadow: 0 10px 30px rgba(13,27,42,.35);
+        }
+
+        /* ============================================================
+           SCROLL ANIMATION FOUNDATION
+        ============================================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .reveal.from-left  { transform: translateX(-28px); }
+        .reveal.from-right { transform: translateX(28px); }
+        .reveal.visible {
+            opacity: 1;
+            transform: translate(0);
+        }
+
+        /* ============================================================
+           NAVBAR
+        ============================================================ */
+        .navbar {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 900;
+            padding: 1.4rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: padding .35s ease, background .35s ease, box-shadow .35s ease;
+        }
+
+        .navbar.scrolled {
+            padding: .9rem 2.5rem;
+            background: rgba(10, 22, 34, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 4px 40px rgba(0,0,0,.45);
+            border-bottom: 1px solid var(--gold-line);
+        }
+
+        .nav-logo {
+            font-family: var(--font-h);
+            font-size: 1.75rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+            flex-shrink: 0;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 2.25rem;
+            align-items: center;
+        }
+
+        .nav-center a {
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--cream);
+            letter-spacing: .5px;
+            position: relative;
+            transition: color var(--t);
+        }
+        .nav-center a::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -5px;
+            width: 0; height: 2px;
+            background: var(--gold);
+            transition: width var(--t);
+        }
+        .nav-center a:hover { color: var(--gold); }
+        .nav-center a:hover::after { width: 100%; }
+
+        .nav-cta {
+            padding: .55rem 1.4rem;
+            font-size: .85rem;
+            font-weight: 800;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            border-radius: 3px;
+            transition: var(--t);
+            background: transparent;
+            letter-spacing: .5px;
+        }
+        .nav-cta:hover {
+            background: var(--gold);
+            color: var(--bg);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px; height: 2px;
+            background: var(--gold);
+            border-radius: 2px;
+            transition: var(--t);
+        }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Mobile dropdown */
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%; left: 0; right: 0;
+            background: rgba(10,22,34,.97);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--gold-line);
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease, padding .4s ease;
+        }
+        .mobile-menu.open {
+            max-height: 400px;
+            padding: 1.5rem 2rem;
+        }
+        .mobile-menu a {
+            display: block;
+            padding: .7rem 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--cream);
+            border-bottom: 1px solid rgba(255,255,255,.05);
+            transition: color var(--t);
+        }
+        .mobile-menu a:hover { color: var(--gold); }
+        .mobile-menu .mob-cta {
+            display: inline-flex;
+            margin-top: 1rem;
+            padding: .65rem 1.75rem;
+        }
+
+        /* ============================================================
+           HERO
+        ============================================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--bg);
+        }
+
+        /* Animated grid overlay */
+        .hero-grid {
+            position: absolute;
+            inset: -60px;
+            background-image:
+                linear-gradient(rgba(232,160,32,.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(232,160,32,.055) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridDrift 25s linear infinite;
+        }
+
+        @keyframes gridDrift {
+            from { transform: translate(0, 0); }
+            to   { transform: translate(60px, 60px); }
+        }
+
+        /* Radial glow */
+        .hero-glow {
+            position: absolute;
+            width: 700px; height: 700px;
+            background: radial-gradient(ellipse, rgba(232,160,32,.07) 0%, transparent 68%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        /* Dark vignette overlay */
+        .hero-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(13,27,42,.75) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            max-width: 960px;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: .75rem;
+            color: var(--gold);
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1.75rem;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+        .hero-eyebrow.go { opacity: 1; transform: translateY(0); }
+        .hero-eyebrow::before,
+        .hero-eyebrow::after {
+            content: '';
+            width: 32px; height: 1px;
+            background: var(--gold);
+            opacity: .6;
+        }
+
+        .hero-h1 {
+            font-family: var(--font-h);
+            font-size: clamp(3rem, 7.5vw, 5.75rem);
+            color: var(--white);
+            line-height: 1.02;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .7s ease .2s, transform .7s ease .2s;
+        }
+        .hero-h1 em {
+            font-style: normal;
+            color: var(--gold);
+            position: relative;
+        }
+        .hero-h1.go { opacity: 1; transform: translateY(0); }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--muted);
+            max-width: 580px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .6s ease .42s, transform .6s ease .42s;
+        }
+        .hero-sub.go { opacity: 1; transform: translateY(0); }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity .6s ease .62s, transform .6s ease .62s;
+        }
+        .hero-btns.go { opacity: 1; transform: translateY(0); }
+
+        /* Scroll indicator */
+        .scroll-cue {
+            position: absolute;
+            bottom: 2.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .5rem;
+            opacity: 0;
+            animation: cueIn .6s ease 1.1s forwards;
+        }
+        .scroll-cue span {
+            font-size: .65rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--muted);
+        }
+        .scroll-cue-arrow {
+            width: 20px; height: 20px;
+            border-right: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            transform: rotate(45deg);
+            animation: arrowBounce 1.8s ease infinite;
+        }
+        @keyframes cueIn {
+            to { opacity: 1; }
+        }
+        @keyframes arrowBounce {
+            0%,100% { transform: rotate(45deg) translate(0,0); }
+            50%      { transform: rotate(45deg) translate(4px,4px); }
+        }
+
+        /* ============================================================
+           STATS BAR
+        ============================================================ */
+        .stats-bar {
+            background: var(--bg-2);
+            border-top: 1px solid var(--gold-line);
+            border-bottom: 1px solid var(--gold-line);
+            padding: 3rem 2rem;
+        }
+
+        .stats-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .stat-cell {
+            text-align: center;
+            padding: 1.25rem 1.5rem;
+            position: relative;
+        }
+        .stat-cell:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0; top: 20%; bottom: 20%;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+            opacity: .5;
+        }
+
+        .stat-num {
+            font-family: var(--font-h);
+            font-size: 3.6rem;
+            color: var(--gold);
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+
+        .stat-lbl {
+            font-size: .78rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: .4rem;
+        }
+
+        /* ============================================================
+           PARTNERS
+        ============================================================ */
+        .partners {
+            padding: 6rem 2rem;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        .partners-cards {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .partner-card {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-line);
+            border-top: 3px solid var(--gold);
+            padding: 2.25rem 3.5rem;
+            text-align: center;
+            min-width: 260px;
+            transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+        }
+        .partner-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 50px rgba(232,160,32,.18);
+            border-color: var(--gold);
+        }
+
+        .partner-name {
+            font-family: var(--font-h);
+            font-size: 2.8rem;
+            color: var(--white);
+            letter-spacing: 4px;
+        }
+
+        .partner-industry {
+            font-size: .72rem;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: .5rem 0 .9rem;
+        }
+
+        .partner-badge {
+            display: inline-block;
+            background: var(--gold-dim);
+            border: 1px solid var(--gold-line);
+            color: var(--gold);
+            font-size: .72rem;
+            font-weight: 800;
+            padding: .28rem .9rem;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* Marquee */
+        .marquee-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+        .marquee-wrap::before,
+        .marquee-wrap::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 120px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .marquee-wrap::before { left: 0;  background: linear-gradient(90deg, var(--bg), transparent); }
+        .marquee-wrap::after  { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+
+        .marquee-track {
+            display: flex;
+            gap: 2.5rem;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+        .marquee-track:hover { animation-play-state: paused; }
+
+        .marquee-pill {
+            font-family: var(--font-h);
+            font-size: 1rem;
+            letter-spacing: 4px;
+            color: var(--muted);
+            white-space: nowrap;
+            padding: .55rem 1.75rem;
+            border: 1px solid var(--gold-line);
+            border-radius: 2px;
+            transition: color var(--t), border-color var(--t);
+        }
+        .marquee-pill:hover { color: var(--gold); border-color: var(--gold); }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        /* ============================================================
+           PRODUCTS
+        ============================================================ */
+        .products {
+            padding: 6rem 2rem;
+            background: var(--bg-2);
+            border-top: 1px solid var(--gold-line);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .prod-card {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-line);
+            border-top: 3px solid var(--gold);
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+        }
+        .prod-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .45s ease;
+        }
+        .prod-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 55px rgba(232,160,32,.18);
+            border-color: rgba(232,160,32,.45);
+        }
+        .prod-card:hover::after { transform: scaleX(1); }
+
+        .prod-icon {
+            width: 52px; height: 52px;
+            color: var(--gold);
+            margin-bottom: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .prod-tag {
+            font-size: .7rem;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: .6rem;
+        }
+
+        .prod-title {
+            font-family: var(--font-h);
+            font-size: 1.55rem;
+            color: var(--white);
+            letter-spacing: 1px;
+            margin-bottom: .85rem;
+            line-height: 1.1;
+        }
+
+        .prod-desc {
+            color: var(--muted);
+            font-size: .9rem;
+            line-height: 1.65;
+            margin-bottom: 1.75rem;
+        }
+
+        .prod-link {
+            color: var(--gold);
+            font-weight: 800;
+            font-size: .875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            letter-spacing: .5px;
+            transition: gap var(--t);
+        }
+        .prod-link:hover { gap: .75rem; }
+
+        /* ============================================================
+           WHY US
+        ============================================================ */
+        .why {
+            padding: 6rem 2rem;
+            background: var(--bg);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
+        }
+
+        .feat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-line);
+            padding: 2.25rem 2rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            transition: border-color var(--t), transform var(--t), box-shadow var(--t);
+        }
+        .feat-card:hover {
+            border-color: rgba(232,160,32,.4);
+            transform: translateX(5px);
+            box-shadow: -4px 0 0 var(--gold);
+        }
+
+        .feat-icon {
+            width: 46px; height: 46px;
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-top: .1rem;
+        }
+
+        .feat-title {
+            font-family: var(--font-h);
+            font-size: 1.3rem;
+            color: var(--white);
+            letter-spacing: 1px;
+            margin-bottom: .5rem;
+        }
+
+        .feat-desc {
+            color: var(--muted);
+            font-size: .88rem;
+            line-height: 1.65;
+        }
+
+        /* ============================================================
+           CTA BANNER
+        ============================================================ */
+        .cta-banner {
+            background: var(--gold);
+            padding: 5.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(13,27,42,.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(13,27,42,.07) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .cta-banner .container { position: relative; }
+
+        .cta-title {
+            font-family: var(--font-h);
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            color: var(--bg);
+            letter-spacing: 3px;
+            margin-bottom: .9rem;
+        }
+
+        .cta-sub {
+            color: rgba(13,27,42,.65);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 2.25rem;
+        }
+
+        /* ============================================================
+           FOOTER
+        ============================================================ */
+        .footer {
+            background: #070e17;
+            padding: 5rem 2rem 0;
+            border-top: 1px solid var(--gold-line);
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.6fr;
+            gap: 4rem;
+            padding-bottom: 4rem;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        .footer-logo {
+            font-family: var(--font-h);
+            font-size: 2rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            color: var(--muted);
+            font-size: .875rem;
+            line-height: 1.75;
+            max-width: 290px;
+            margin-bottom: 1.75rem;
+        }
+
+        .footer-ig {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            color: var(--gold);
+            font-size: .8rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            border: 1px solid var(--gold-line);
+            padding: .4rem 1.1rem;
+            border-radius: 3px;
+            transition: var(--t);
+        }
+        .footer-ig:hover {
+            background: var(--gold-dim);
+            border-color: var(--gold);
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-h);
+            font-size: 1.05rem;
+            color: var(--white);
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            padding-bottom: .6rem;
+            border-bottom: 1px solid var(--gold-line);
+        }
+
+        .footer-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: .7rem;
+        }
+        .footer-nav-list a {
+            color: var(--muted);
+            font-size: .875rem;
+            transition: color var(--t);
+        }
+        .footer-nav-list a:hover { color: var(--gold); }
+
+        .contact-row {
+            display: flex;
+            gap: .85rem;
+            align-items: flex-start;
+            margin-bottom: 1.1rem;
+        }
+
+        .c-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+
+        .c-text {
+            color: var(--muted);
+            font-size: .875rem;
+            line-height: 1.55;
+        }
+        .c-text a { color: var(--muted); transition: color var(--t); }
+        .c-text a:hover { color: var(--gold); }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: .75rem;
+            color: rgba(244,241,236,.22);
+            font-size: .8rem;
+        }
+
+        /* ============================================================
+           DIVIDER
+        ============================================================ */
+        .gold-divider {
+            width: 48px; height: 2px;
+            background: var(--gold);
+            margin: 1rem 0;
+        }
+        .gold-divider.center { margin: 1rem auto; }
+
+        /* ============================================================
+           RESPONSIVE — 992px
+        ============================================================ */
+        @media (max-width: 992px) {
+            .products-grid  { grid-template-columns: 1fr; }
+            .features-grid  { grid-template-columns: 1fr; }
+            .footer-grid    { grid-template-columns: 1fr 1fr; }
+            .footer-grid > .footer-brand { grid-column: 1 / -1; }
+        }
+
+        /* ============================================================
+           RESPONSIVE — 768px
+        ============================================================ */
+        @media (max-width: 768px) {
+            .nav-center, .nav-cta { display: none; }
+            .hamburger { display: flex; }
+            .mobile-menu { display: block; }
+
+            .stats-inner { grid-template-columns: repeat(2, 1fr); }
+            .stat-cell:nth-child(2)::after { display: none; }
+
+            .partners-cards { flex-direction: column; align-items: center; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+
+        /* ============================================================
+           RESPONSIVE — 480px
+        ============================================================ */
+        @media (max-width: 480px) {
+            .hero-btns { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 280px; }
+
+            .stats-inner { grid-template-columns: 1fr 1fr; }
+            .stat-cell::after { display: none !important; }
+            .stat-num { font-size: 2.6rem; }
+
+            .navbar { padding: 1rem 1.25rem; }
+            .navbar.scrolled { padding: .75rem 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================================================================
+     NAVBAR
+================================================================ -->
+<nav class="navbar" id="navbar">
+    <a href="#home" class="nav-logo">DAEWOO PACK</a>
+
+    <ul class="nav-center">
+        <li><a href="#products">Mahsulotlar</a></li>
+        <li><a href="#partners">Hamkorlar</a></li>
+        <li><a href="#why">Ishlab chiqarish</a></li>
+        <li><a href="#footer">Haqimizda</a></li>
+    </ul>
+
+    <a href="#footer" class="nav-cta">Bog'lanish</a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#products">Mahsulotlar</a>
+        <a href="#partners">Hamkorlar</a>
+        <a href="#why">Ishlab chiqarish</a>
+        <a href="#footer">Haqimizda</a>
+        <a href="#footer" class="btn btn-gold mob-cta">Bog'lanish</a>
+    </div>
+</nav>
+
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section class="hero" id="home">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-vignette"></div>
+
+    <div class="hero-content">
+        <div class="hero-eyebrow" id="hEye">Toshkent &middot; O&lsquo;zbekiston &middot; 2009</div>
+
+        <h1 class="hero-h1" id="hTitle">
+            O&lsquo;ZBEKISTONNING <em>YETAKCHI</em><br>
+            QADOQLASH ISHLAB CHIQARUVCHISI
+        </h1>
+
+        <p class="hero-sub" id="hSub">
+            UzBat, Pepsi va 50+ yirik kompaniyalar uchun
+            premium qadoqlash yechimlari
+        </p>
+
+        <div class="hero-btns" id="hBtns">
+            <a href="#products" class="btn btn-gold">Mahsulotlarni ko&lsquo;rish</a>
+            <a href="#footer"   class="btn btn-ghost">Bog&lsquo;lanish</a>
+        </div>
+    </div>
+
+    <div class="scroll-cue">
+        <span>PASTGA</span>
+        <div class="scroll-cue-arrow"></div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     STATS BAR
+================================================================ -->
+<section class="stats-bar" id="stats">
+    <div class="stats-inner" id="statsInner">
+        <div class="stat-cell reveal" data-delay="0">
+            <div class="stat-num">
+                <span class="counter" data-target="15" data-suffix="+">0</span>
+            </div>
+            <div class="stat-lbl">Yil Tajriba</div>
+        </div>
+        <div class="stat-cell reveal" data-delay="0.12">
+            <div class="stat-num">
+                <span class="counter" data-target="50" data-suffix="+">0</span>
+            </div>
+            <div class="stat-lbl">Ishonchli Hamkor</div>
+        </div>
+        <div class="stat-cell reveal" data-delay="0.24">
+            <div class="stat-num">
+                <span class="counter" data-target="10" data-suffix="M+">0</span>
+            </div>
+            <div class="stat-lbl">Yillik Ishlab Chiqarish</div>
+        </div>
+        <div class="stat-cell reveal" data-delay="0.36">
+            <div class="stat-num">
+                <span class="counter" data-target="100" data-suffix="%">0</span>
+            </div>
+            <div class="stat-lbl">Sifat Nazorati</div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     PARTNERS
+================================================================ -->
+<section class="partners" id="partners">
+    <div class="container">
+        <div class="section-header centered reveal">
+            <span class="section-tag">Hamkorlarimiz</span>
+            <h2 class="section-title">BIZNING HAMKORLARIMIZ</h2>
+            <div class="gold-divider center"></div>
+            <p class="section-sub">O&lsquo;zbekistonning yirik sanoat kompaniyalari bilan uzoq muddatli hamkorlik</p>
+        </div>
+
+        <div class="partners-cards" id="partnersGrid">
+            <div class="partner-card reveal" data-delay="0.08">
+                <div class="partner-name">UzBat</div>
+                <div class="partner-industry">Tamaki Sanoati</div>
+                <div class="partner-badge">10+ yildan beri hamkor</div>
+            </div>
+            <div class="partner-card reveal" data-delay="0.2">
+                <div class="partner-name">Pepsi</div>
+                <div class="partner-industry">Ichimlik Sanoati</div>
+                <div class="partner-badge">8+ yildan beri hamkor</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marquee ticker -->
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+            <span class="marquee-pill">UZBAT</span>
+            <span class="marquee-pill">PEPSI UZBEKISTAN</span>
+            <span class="marquee-pill">PREMIUM PARTNER</span>
+            <span class="marquee-pill">ISO CERTIFIED</span>
+            <span class="marquee-pill">INDUSTRIAL PACK</span>
+            <span class="marquee-pill">QUALITY ASSURED</span>
+            <span class="marquee-pill">TOSHKENT</span>
+            <span class="marquee-pill">15+ YEARS</span>
+            <!-- duplicate for seamless loop -->
+            <span class="marquee-pill">UZBAT</span>
+            <span class="marquee-pill">PEPSI UZBEKISTAN</span>
+            <span class="marquee-pill">PREMIUM PARTNER</span>
+            <span class="marquee-pill">ISO CERTIFIED</span>
+            <span class="marquee-pill">INDUSTRIAL PACK</span>
+            <span class="marquee-pill">QUALITY ASSURED</span>
+            <span class="marquee-pill">TOSHKENT</span>
+            <span class="marquee-pill">15+ YEARS</span>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     PRODUCTS
+================================================================ -->
+<section class="products" id="products">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">Katalog</span>
+            <h2 class="section-title">MAHSULOTLARIMIZ</h2>
+            <div class="gold-divider"></div>
+            <p class="section-sub">Har bir sanoat sohasiga moslashtirilgan professional qadoqlash yechimlari</p>
+        </div>
+
+        <div class="products-grid">
+
+            <!-- Card 1 -->
+            <div class="prod-card reveal" data-delay="0.05">
+                <svg class="prod-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                </svg>
+                <div class="prod-tag">UzBat uchun maxsus</div>
+                <h3 class="prod-title">TAMAKI QADOQLASH</h3>
+                <p class="prod-desc">UzBat standartlariga to&lsquo;liq mos keluvchi maxsus tamaki mahsulotlari qadoqlash. Yuqori aniqlik va estetika bilan ishlab chiqilgan, har bir partiya boshqaruv ostida.</p>
+                <a href="#footer" class="prod-link">Batafsil &rarr;</a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="prod-card reveal" data-delay="0.18">
+                <svg class="prod-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+                </svg>
+                <div class="prod-tag">Pepsi standartlarida</div>
+                <h3 class="prod-title">ICHIMLIK QADOQLASH</h3>
+                <p class="prod-desc">Pepsi Uzbekistan talablariga javob beradigan zamonaviy ichimlik qadoqlash yechimlari. Oziq-ovqat xavfsizligi standartlariga to&lsquo;liq mos, sanitariya sertifikatli.</p>
+                <a href="#footer" class="prod-link">Batafsil &rarr;</a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="prod-card reveal" data-delay="0.3">
+                <svg class="prod-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <div class="prod-tag">Har qanday hajm va shakl</div>
+                <h3 class="prod-title">CUSTOM QADOQLASH</h3>
+                <p class="prod-desc">Sizning brendingiz va talablaringizga moslashtirilgan individual qadoqlash yechimlari. Dizayndan ishlab chiqarishgacha to&lsquo;liq xizmat, minimal partiya yo&lsquo;q.</p>
+                <a href="#footer" class="prod-link">Batafsil &rarr;</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     WHY US
+================================================================ -->
+<section class="why" id="why">
+    <div class="container">
+        <div class="section-header centered reveal">
+            <span class="section-tag">Afzalliklarimiz</span>
+            <h2 class="section-title">NIMA UCHUN BIZ?</h2>
+            <div class="gold-divider center"></div>
+            <p class="section-sub">15 yillik tajriba va zamonaviy jihozlar bilan sanoatda etakchi o&lsquo;rnimizni saqlab kelmoqdamiz</p>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feat-card reveal from-left" data-delay="0.05">
+                <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <path d="M8 21h8M12 17v4"/>
+                </svg>
+                <div>
+                    <div class="feat-title">ZAMONAVIY JIHOZLAR</div>
+                    <p class="feat-desc">ISO standartlariga to&lsquo;liq mos keluvchi eng zamonaviy ishlab chiqarish uskunalari. Avtomatlashtirilgan nazorat tizimi, aniqlik &mdash; 0.01mm gacha.</p>
+                </div>
+            </div>
+
+            <div class="feat-card reveal from-right" data-delay="0.12">
+                <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                <div>
+                    <div class="feat-title">TEZ YETKAZIB BERISH</div>
+                    <p class="feat-desc">Toshkent bo&lsquo;ylab operativ yetkazib berish xizmati. O&lsquo;z vaqtida, sifatli yetkazib berish &mdash; bizning ustuvorligimiz va obro&lsquo;-e&lsquo;tiborimiz.</p>
+                </div>
+            </div>
+
+            <div class="feat-card reveal from-left" data-delay="0.22">
+                <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                </svg>
+                <div>
+                    <div class="feat-title">CUSTOM DIZAYN</div>
+                    <p class="feat-desc">Sizning brendingiz va talablaringizga moslashtirilgan individual dizayn yechimlari. Har bir mijoz uchun maxsus yondashuv, kreativ va texnik jamoamiz bilan.</p>
+                </div>
+            </div>
+
+            <div class="feat-card reveal from-right" data-delay="0.3">
+                <svg class="feat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <div>
+                    <div class="feat-title">SIFAT KAFOLATI</div>
+                    <p class="feat-desc">Har bir partiyada qat&lsquo;iy sifat nazorati. UzBat va Pepsi kabi yirik kompaniyalar ishongan sifat standarti &mdash; 100% mos kelish kafolati.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     CTA BANNER
+================================================================ -->
+<section class="cta-banner">
+    <div class="container">
+        <h2 class="cta-title reveal">HAMKORLIKKA TAYYORMISIZ?</h2>
+        <p class="cta-sub reveal">Bugun bog&lsquo;laning &mdash; menejerimiz 1 ish kuni ichida javob beradi</p>
+        <a href="#footer" class="btn btn-dark reveal">Buyurtma Berish</a>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="footer" id="footer">
+    <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+            <div class="footer-logo">DAEWOO PACK</div>
+            <p class="footer-tagline">
+                Стабильная, надежная компания, чутко реагирующая на
+                изменения рыночной конъюнктуры и потребности партнеров.
+            </p>
+            <a href="https://instagram.com/daewoopack.uz" target="_blank" rel="noopener" class="footer-ig">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+                @daewoopack.uz
+            </a>
+        </div>
+
+        <!-- Nav -->
+        <div class="footer-col">
+            <h4>SAHIFALAR</h4>
+            <ul class="footer-nav-list">
+                <li><a href="#products">Mahsulotlar</a></li>
+                <li><a href="#partners">Hamkorlar</a></li>
+                <li><a href="#why">Ishlab chiqarish</a></li>
+                <li><a href="#footer">Haqimizda</a></li>
+                <li><a href="#footer">Bog&lsquo;lanish</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+            <h4>BOG&lsquo;LANISH</h4>
+
+            <div class="contact-row">
+                <span class="c-icon">📍</span>
+                <div class="c-text">
+                    Бектемирский р-н, ул. Ю. Чирчик 72<br>
+                    Toshkent, 100182
+                </div>
+            </div>
+
+            <div class="contact-row">
+                <span class="c-icon">📞</span>
+                <div class="c-text">
+                    <a href="tel:+998900170109">+998 90 017 01 09</a>
+                </div>
+            </div>
+
+            <div class="contact-row">
+                <span class="c-icon">📸</span>
+                <div class="c-text">
+                    <a href="https://instagram.com/daewoopack.uz" target="_blank" rel="noopener">@daewoopack.uz</a>
+                </div>
+            </div>
+
+            <div class="contact-row">
+                <span class="c-icon">🕐</span>
+                <div class="c-text">
+                    Dush&ndash;Juma: 8:00&ndash;17:00<br>
+                    Shanba: 9:00&ndash;15:00<br>
+                    Yakshanba: Dam olish
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>&copy; 2025 DAEWOO PACK. Barcha huquqlar himoyalangan.</span>
+        <span>ИП ООО &ldquo;DAEWOO PACK&rdquo; &middot; Toshkent, O&lsquo;zbekiston</span>
+    </div>
+</footer>
+
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+(function () {
+    'use strict';
+
+    /* ── Navbar scroll ── */
+    const navbar = document.getElementById('navbar');
+    let lastY = 0;
+
+    window.addEventListener('scroll', function () {
+        const y = window.scrollY;
+        navbar.classList.toggle('scrolled', y > 60);
+        lastY = y;
+    }, { passive: true });
+
+    /* ── Hamburger / mobile menu ── */
+    const hamburger    = document.getElementById('hamburger');
+    const mobileMenu   = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', function () {
+        const open = mobileMenu.classList.toggle('open');
+        hamburger.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', open);
+    });
+
+    // Close on link click
+    mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            hamburger.classList.remove('open');
+        });
+    });
+
+    /* ── Hero entrance (staggered) ── */
+    function heroIn() {
+        var ids = ['hEye', 'hTitle', 'hSub', 'hBtns'];
+        var cls = ['go',   'go',    'go',   'go'];
+        ids.forEach(function (id, i) {
+            setTimeout(function () {
+                var el = document.getElementById(id);
+                if (el) el.classList.add(cls[i]);
+            }, 100 + i * 200);
+        });
+    }
+    // Fire after first paint
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', heroIn);
+    } else {
+        heroIn();
+    }
+
+    /* ── IntersectionObserver for .reveal ── */
+    var revealObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el    = entry.target;
+            var delay = parseFloat(el.dataset.delay || 0) * 1000;
+            setTimeout(function () { el.classList.add('visible'); }, delay);
+            revealObs.unobserve(el);
+        });
+    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+        revealObs.observe(el);
+    });
+
+    /* ── Counter animation ── */
+    var counterObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el     = entry.target;
+            var target = parseInt(el.dataset.target, 10);
+            var suffix = el.dataset.suffix || '';
+            var dur    = 1800;
+            var start  = null;
+
+            function step(ts) {
+                if (!start) start = ts;
+                var progress = Math.min((ts - start) / dur, 1);
+                // ease-out cubic
+                var ease = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.floor(ease * target) + suffix;
+                if (progress < 1) requestAnimationFrame(step);
+            }
+
+            requestAnimationFrame(step);
+            counterObs.unobserve(el);
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter').forEach(function (el) {
+        counterObs.observe(el);
+    });
+
+    /* ── HTML-escape helper ── */
+    function escHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    /* ── renderPartners(data)
+         Expected shape: [{ name, industry, years }, ...]
+         Falls back silently to static HTML on any error.          ── */
+    function renderPartners(data) {
+        var grid = document.getElementById('partnersGrid');
+        if (!grid || !Array.isArray(data) || data.length === 0) return;
+        grid.innerHTML = '';
+        data.forEach(function (p, i) {
+            var card = document.createElement('div');
+            card.className   = 'partner-card reveal';
+            card.dataset.delay = (0.08 + i * 0.12).toFixed(2);
+            card.innerHTML =
+                '<div class="partner-name">'     + escHtml(p.name)     + '</div>' +
+                '<div class="partner-industry">' + escHtml(p.industry) + '</div>' +
+                '<div class="partner-badge">'    + escHtml(p.years)    + '+ yildan beri hamkor</div>';
+            grid.appendChild(card);
+            revealObs.observe(card);
+        });
+    }
+
+    /* ── animateCounters(data)
+         Expected shape: [{ value, suffix, label }, ...]
+         Rebuilds the stats grid and re-wires both observers.      ── */
+    function animateCounters(data) {
+        var inner = document.getElementById('statsInner');
+        if (!inner || !Array.isArray(data) || data.length === 0) return;
+        inner.innerHTML = '';
+        data.forEach(function (s, i) {
+            var cell = document.createElement('div');
+            cell.className   = 'stat-cell reveal';
+            cell.dataset.delay = (i * 0.12).toFixed(2);
+            cell.innerHTML =
+                '<div class="stat-num">' +
+                  '<span class="counter" data-target="' + parseInt(s.value, 10) +
+                  '" data-suffix="' + escHtml(s.suffix || '') + '">0</span>' +
+                '</div>' +
+                '<div class="stat-lbl">' + escHtml(s.label) + '</div>';
+            inner.appendChild(cell);
+            revealObs.observe(cell);
+            counterObs.observe(cell.querySelector('.counter'));
+        });
+    }
+
+    /* ── API fetches — static HTML is the fallback on any failure ── */
+    fetch('/api/partners')
+        .then(function (res) {
+            if (!res.ok) throw new Error(res.status);
+            return res.json();
+        })
+        .then(renderPartners)
+        .catch(function () { /* network error or non-200 — keep static cards */ });
+
+    fetch('/api/stats')
+        .then(function (res) {
+            if (!res.ok) throw new Error(res.status);
+            return res.json();
+        })
+        .then(animateCounters)
+        .catch(function () { /* network error or non-200 — keep static counters */ });
+
+    /* ── Smooth scroll for anchor links ── */
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            var target = document.querySelector(this.getAttribute('href'));
+            if (!target) return;
+            e.preventDefault();
+            var top = target.getBoundingClientRect().top + window.scrollY - 80;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+        });
+    });
+
+})();
+</script>
+
+</body>
+</html>

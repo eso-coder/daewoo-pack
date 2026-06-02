@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ishlab Chiqarish — DAEWOO PACK</title>
+    <meta name="description" content="DAEWOO PACK ishlab chiqarish jarayoni: CNC kesish, flexo bosma, avtomatlashtirilgan yig'ish. ISO 9001 sertifikati. 15 yillik tajriba.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           CUSTOM PROPERTIES
+        ============================================================ */
+        :root {
+            --bg:        #0D1B2A;
+            --bg-2:      #0a1622;
+            --bg-card:   #132030;
+            --eq-card:   #161F2E;
+            --gold:      #E8A020;
+            --gold-dim:  rgba(232, 160, 32, 0.16);
+            --gold-line: rgba(232, 160, 32, 0.25);
+            --cream:     #F4F1EC;
+            --muted:     rgba(244, 241, 236, 0.55);
+            --white:     #ffffff;
+            --t:         0.3s ease;
+            --font-h:    'Bebas Neue', cursive;
+            --font-b:    'Nunito', sans-serif;
+            --nav-h:     72px;
+        }
+
+        /* ============================================================
+           RESET & BASE
+        ============================================================ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: var(--font-b);
+            background: var(--bg);
+            color: var(--cream);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.65;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        /* ============================================================
+           BUTTONS
+        ============================================================ */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: .85rem 2.4rem;
+            font-family: var(--font-b); font-weight: 800; font-size: .92rem;
+            letter-spacing: .5px; border-radius: 3px; border: 2px solid transparent;
+            transition: var(--t); white-space: nowrap; cursor: pointer;
+        }
+        .btn-gold  { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+        .btn-gold:hover { background: transparent; color: var(--gold); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(232,160,32,.38); }
+        .btn-ghost { background: transparent; color: var(--cream); border-color: rgba(244,241,236,.35); }
+        .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* ============================================================
+           NAVBAR
+        ============================================================ */
+        .navbar {
+            position: fixed; inset: 0 0 auto; z-index: 900;
+            height: var(--nav-h);
+            padding: 0 2.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: background .3s ease, box-shadow .3s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(10,22,34,.97);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 4px 30px rgba(0,0,0,.4);
+            border-bottom: 1px solid var(--gold-line);
+        }
+        .nav-logo { font-family: var(--font-h); font-size: 1.75rem; color: var(--gold); letter-spacing: 3px; }
+        .nav-center { display: flex; gap: 2.25rem; align-items: center; }
+        .nav-center a {
+            font-size: .85rem; font-weight: 700; color: var(--cream);
+            letter-spacing: .5px; position: relative; transition: color var(--t);
+        }
+        .nav-center a::after {
+            content: ''; position: absolute; left: 0; bottom: -5px;
+            width: 0; height: 2px; background: var(--gold); transition: width var(--t);
+        }
+        .nav-center a:hover,
+        .nav-center a.active { color: var(--gold); }
+        .nav-center a.active::after,
+        .nav-center a:hover::after { width: 100%; }
+        .nav-cta {
+            padding: .5rem 1.35rem; font-size: .85rem; font-weight: 800;
+            color: var(--gold); border: 2px solid var(--gold); border-radius: 3px;
+            transition: var(--t);
+        }
+        .nav-cta:hover { background: var(--gold); color: var(--bg); }
+
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+        .hamburger span { display: block; width: 26px; height: 2px; background: var(--gold); border-radius: 2px; transition: var(--t); }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        .mobile-menu {
+            display: none; position: absolute; top: 100%; left: 0; right: 0;
+            background: rgba(10,22,34,.98); backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--gold-line); padding: 0 2rem;
+            max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .4s ease;
+        }
+        .mobile-menu.open { max-height: 400px; padding: 1.5rem 2rem; }
+        .mobile-menu a {
+            display: block; padding: .7rem 0; font-size: 1rem; font-weight: 700;
+            color: var(--cream); border-bottom: 1px solid rgba(255,255,255,.05);
+            transition: color var(--t);
+        }
+        .mobile-menu a:hover,
+        .mobile-menu a.active { color: var(--gold); }
+
+        /* ============================================================
+           PAGE HERO  (40vh)
+        ============================================================ */
+        .page-hero {
+            height: 40vh; min-height: 320px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            background: var(--bg);
+            padding-top: var(--nav-h);
+        }
+        .hero-grid-bg {
+            position: absolute; inset: -60px;
+            background-image:
+                linear-gradient(rgba(232,160,32,.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(232,160,32,.055) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridDrift 25s linear infinite;
+        }
+        .hero-industrial {
+            position: absolute; inset: 0;
+            background: repeating-linear-gradient(
+                -45deg,
+                transparent, transparent 40px,
+                rgba(232,160,32,.018) 40px, rgba(232,160,32,.018) 41px
+            );
+        }
+        @keyframes gridDrift { from { transform: translate(0,0); } to { transform: translate(60px,60px); } }
+        .hero-vignette {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 35%, rgba(13,27,42,.88) 100%);
+        }
+        .page-hero-content {
+            position: relative; z-index: 2; text-align: center; padding: 0 2rem;
+        }
+        .breadcrumb {
+            display: flex; align-items: center; justify-content: center; gap: .5rem;
+            font-size: .78rem; font-weight: 700; color: var(--muted);
+            letter-spacing: 1px; margin-bottom: 1.25rem;
+        }
+        .breadcrumb a { color: var(--gold); transition: opacity var(--t); }
+        .breadcrumb a:hover { opacity: .75; }
+        .breadcrumb span { opacity: .4; }
+        .page-title {
+            font-family: var(--font-h); font-size: clamp(3rem, 7.5vw, 5.5rem);
+            color: var(--white); letter-spacing: 5px; line-height: 1.0;
+        }
+        .page-subtitle {
+            font-size: .95rem; color: var(--muted); margin-top: .9rem; font-weight: 400;
+        }
+
+        /* ============================================================
+           SECTION SHARED
+        ============================================================ */
+        .section-tag {
+            display: inline-block;
+            color: var(--gold); font-size: .72rem; font-weight: 800;
+            letter-spacing: 4px; text-transform: uppercase; margin-bottom: .75rem;
+        }
+        .section-title {
+            font-family: var(--font-h);
+            font-size: clamp(2.1rem, 4vw, 3.2rem);
+            color: var(--white); letter-spacing: 2px; line-height: 1.05;
+        }
+        .section-sub {
+            color: var(--muted); font-size: .9rem;
+            margin-top: .75rem; max-width: 540px;
+        }
+        .section-header { margin-bottom: 4rem; text-align: center; }
+        .section-header .section-sub { margin: .75rem auto 0; }
+
+        /* ============================================================
+           PROCESS TIMELINE
+        ============================================================ */
+        .process-section {
+            padding: 7rem 0 6rem;
+            background: var(--bg);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Center vertical gold line */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 30px;
+            bottom: 30px;
+            width: 2px;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(232,160,32,.5) 6%,
+                rgba(232,160,32,.5) 94%,
+                transparent 100%
+            );
+        }
+
+        .tl-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: calc(50% + 52px);
+            margin-bottom: 4.5rem;
+            position: relative;
+        }
+        .tl-item:last-child { margin-bottom: 0; }
+
+        .tl-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: calc(50% + 52px);
+        }
+
+        /* Step node circle */
+        .tl-node {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 1.1rem;
+            width: 58px; height: 58px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: var(--bg);
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-h); font-size: 1.55rem; color: var(--gold);
+            z-index: 2;
+            box-shadow: 0 0 0 4px rgba(13,27,42,1), 0 0 20px rgba(232,160,32,.2);
+            transition: background var(--t), box-shadow .5s ease;
+        }
+        .tl-item.visible .tl-node {
+            background: rgba(232,160,32,.08);
+            box-shadow: 0 0 0 4px rgba(13,27,42,1), 0 0 28px rgba(232,160,32,.45);
+        }
+
+        /* Timeline card */
+        .tl-card {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-line);
+            border-top: 3px solid var(--gold);
+            padding: 1.75rem 2rem;
+            max-width: 460px; width: 100%;
+            position: relative;
+            opacity: 0;
+            transform: translateX(-55px);
+            transition: opacity .65s ease, transform .65s ease, box-shadow var(--t), border-color var(--t);
+        }
+        .tl-item:nth-child(even) .tl-card {
+            transform: translateX(55px);
+        }
+        .tl-item.visible .tl-card {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .tl-card:hover {
+            box-shadow: 0 18px 50px rgba(232,160,32,.22);
+            border-color: rgba(232,160,32,.55);
+        }
+
+        /* Horizontal connector from card edge to center line */
+        .tl-card::before {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            right: -51px;
+            width: 49px; height: 2px;
+            background: linear-gradient(to right, rgba(232,160,32,.5), transparent);
+        }
+        .tl-item:nth-child(even) .tl-card::before {
+            right: auto;
+            left: -51px;
+            background: linear-gradient(to left, rgba(232,160,32,.5), transparent);
+        }
+
+        .tl-icon-wrap {
+            width: 38px; height: 38px; color: var(--gold);
+            opacity: .75; margin-bottom: .55rem;
+        }
+        .tl-icon-wrap svg { width: 100%; height: 100%; }
+
+        .tl-step-badge {
+            display: inline-flex; align-items: center; gap: .35rem;
+            font-size: .7rem; font-weight: 800; letter-spacing: 2.5px;
+            text-transform: uppercase; color: var(--gold); margin-bottom: .55rem;
+        }
+        .tl-step-badge::before {
+            content: '';
+            display: inline-block; width: 14px; height: 1px;
+            background: var(--gold); opacity: .6;
+        }
+
+        .tl-title {
+            font-family: var(--font-h); font-size: 1.95rem;
+            color: var(--white); letter-spacing: 1.5px; line-height: 1.05;
+            margin-bottom: .6rem;
+        }
+
+        .tl-desc {
+            font-size: .845rem; color: var(--muted); line-height: 1.7;
+            margin-bottom: 1.1rem;
+        }
+
+        .tl-specs {
+            display: grid; grid-template-columns: 1fr 1fr; gap: .4rem .65rem;
+        }
+
+        .tl-spec {
+            padding: .4rem .65rem;
+            background: rgba(232,160,32,.04);
+            border-left: 2px solid rgba(232,160,32,.6);
+        }
+        .tl-spec-key {
+            font-size: .62rem; font-weight: 800; letter-spacing: 1.5px;
+            text-transform: uppercase; color: var(--muted); display: block;
+        }
+        .tl-spec-val {
+            font-size: .82rem; font-weight: 700; color: var(--cream);
+        }
+
+        /* ============================================================
+           EQUIPMENT SECTION
+        ============================================================ */
+        .equipment-section {
+            padding: 7rem 0 6rem;
+            background: var(--bg-2);
+        }
+
+        .eq-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .eq-card {
+            background: var(--eq-card);
+            border: 1px solid var(--gold-line);
+            border-top: 3px solid var(--gold);
+            padding: 1.75rem 1.5rem;
+            display: flex; flex-direction: column; gap: .85rem;
+            transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+            position: relative; overflow: hidden;
+        }
+        .eq-card::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at top left, rgba(232,160,32,.07) 0%, transparent 65%);
+            opacity: 0; transition: opacity var(--t);
+        }
+        .eq-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 52px rgba(232,160,32,.22);
+            border-color: rgba(232,160,32,.55);
+        }
+        .eq-card:hover::after { opacity: 1; }
+
+        .eq-icon-wrap { width: 48px; height: 48px; color: var(--gold); flex-shrink: 0; }
+        .eq-icon-wrap svg { width: 100%; height: 100%; }
+        .eq-card:hover .eq-icon-wrap svg { animation: gearSpin 5s linear infinite; }
+        @keyframes gearSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .eq-name {
+            font-family: var(--font-h); font-size: 1.4rem;
+            color: var(--white); letter-spacing: 1px; line-height: 1.05;
+        }
+
+        .eq-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; flex: 1; }
+
+        .eq-specs { display: flex; flex-direction: column; gap: .35rem; margin-top: auto; }
+
+        .eq-spec {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: .75rem; padding: .3rem .55rem;
+            border-left: 2px solid rgba(232,160,32,.55);
+            background: rgba(232,160,32,.04); gap: .5rem;
+        }
+        .eq-spec-key {
+            font-weight: 800; letter-spacing: .5px; color: var(--muted);
+            text-transform: uppercase; font-size: .66rem; flex-shrink: 0;
+        }
+        .eq-spec-val { font-weight: 700; color: var(--cream); text-align: right; }
+
+        /* ============================================================
+           CAPACITY STATS  (gold background)
+        ============================================================ */
+        .capacity-section {
+            padding: 5.5rem 0;
+            background: var(--gold);
+            position: relative; overflow: hidden;
+        }
+        .capacity-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(0,0,0,.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,.07) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .cap-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 2rem; position: relative; z-index: 1;
+        }
+
+        .cap-item { text-align: center; }
+
+        .cap-number {
+            font-family: var(--font-h);
+            font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+            color: var(--bg); line-height: 1; letter-spacing: 2px;
+        }
+        .cap-divider { width: 36px; height: 2px; background: rgba(13,27,42,.3); margin: .65rem auto; }
+        .cap-label {
+            font-size: .78rem; font-weight: 800;
+            color: rgba(13,27,42,.65); letter-spacing: .75px; text-transform: uppercase;
+        }
+
+        /* ============================================================
+           CERTIFICATES SECTION
+        ============================================================ */
+        .cert-section {
+            padding: 7rem 0 6rem;
+            background: var(--bg);
+        }
+
+        .cert-row {
+            display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+        }
+
+        .cert-card {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-line);
+            padding: 2.25rem 2rem;
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; gap: .8rem;
+            min-width: 220px; flex: 1; max-width: 300px;
+            position: relative; overflow: hidden;
+            transition: transform var(--t), box-shadow var(--t);
+        }
+        .cert-card::before {
+            content: '';
+            position: absolute; inset: 0;
+            border: 1px solid var(--gold);
+            opacity: 0; transition: opacity var(--t);
+        }
+        .cert-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 44px rgba(232,160,32,.2);
+        }
+        .cert-card:hover::before { opacity: .4; }
+
+        .cert-icon { width: 52px; height: 52px; color: var(--gold); }
+
+        .cert-name {
+            font-family: var(--font-h); font-size: 1.85rem;
+            color: var(--white); letter-spacing: 1px;
+        }
+
+        .cert-desc { font-size: .82rem; color: var(--muted); line-height: 1.65; flex: 1; }
+
+        .cert-badge {
+            display: inline-flex; align-items: center; gap: .3rem;
+            font-size: .7rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+            color: #4ade80; background: rgba(74,222,128,.1);
+            border: 1px solid rgba(74,222,128,.3);
+            padding: .25rem .85rem; border-radius: 20px;
+        }
+
+        /* ============================================================
+           QUALITY PROCESS  (3-column)
+        ============================================================ */
+        .quality-section {
+            padding: 7rem 0 6rem;
+            background: var(--bg-2);
+        }
+
+        .quality-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 0; position: relative;
+        }
+
+        /* Arrow separators */
+        .quality-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            font-family: var(--font-h); font-size: 2.5rem;
+            color: rgba(232,160,32,.4); pointer-events: none; z-index: 2;
+        }
+        .quality-arrow:first-of-type { left: calc(33.33% - 18px); }
+        .quality-arrow:last-of-type  { left: calc(66.66% - 18px); }
+
+        .quality-card {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-line);
+            border-top: none;
+            padding: 2.75rem 2rem 2.5rem;
+            text-align: center;
+            display: flex; flex-direction: column; align-items: center; gap: 1rem;
+            position: relative;
+        }
+        .quality-card + .quality-card { border-left: none; }
+
+        .quality-num {
+            position: absolute; top: 0; left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold); color: var(--bg);
+            font-family: var(--font-h); font-size: .9rem;
+            letter-spacing: 1.5px; padding: .1rem .85rem;
+        }
+
+        .quality-icon { width: 56px; height: 56px; color: var(--gold); }
+
+        .quality-title {
+            font-family: var(--font-h); font-size: 1.65rem;
+            color: var(--white); letter-spacing: 1.5px;
+        }
+
+        .quality-desc { font-size: .855rem; color: var(--muted); line-height: 1.7; }
+
+        /* ============================================================
+           CTA SECTION
+        ============================================================ */
+        .cta-section {
+            padding: 7rem 0;
+            background: var(--bg);
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(232,160,32,.038) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(232,160,32,.038) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+        .cta-inner {
+            position: relative; z-index: 1;
+            max-width: 660px; margin: 0 auto; padding: 0 2rem;
+        }
+        .cta-title {
+            font-family: var(--font-h); font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+            color: var(--white); letter-spacing: 2.5px; line-height: 1.05;
+            margin-bottom: 1rem;
+        }
+        .cta-sub {
+            font-size: .95rem; color: var(--muted); line-height: 1.7;
+            margin-bottom: 2.75rem;
+        }
+
+        /* ============================================================
+           FOOTER
+        ============================================================ */
+        .footer {
+            background: #070e17;
+            padding: 5rem 2rem 0;
+            border-top: 1px solid var(--gold-line);
+        }
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1.6fr; gap: 4rem;
+            padding-bottom: 4rem;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+        .footer-logo {
+            font-family: var(--font-h); font-size: 2rem;
+            color: var(--gold); letter-spacing: 3px; margin-bottom: 1rem;
+        }
+        .footer-tagline {
+            color: var(--muted); font-size: .875rem;
+            line-height: 1.75; max-width: 290px; margin-bottom: 1.75rem;
+        }
+        .footer-ig {
+            display: inline-flex; align-items: center; gap: .5rem;
+            color: var(--gold); font-size: .8rem; font-weight: 800; letter-spacing: 1.5px;
+            border: 1px solid var(--gold-line); padding: .4rem 1.1rem;
+            border-radius: 3px; transition: var(--t);
+        }
+        .footer-ig:hover { background: var(--gold-dim); border-color: var(--gold); }
+        .footer-col h4 {
+            font-family: var(--font-h); font-size: 1.05rem;
+            color: var(--white); letter-spacing: 2px;
+            margin-bottom: 1.5rem; padding-bottom: .6rem;
+            border-bottom: 1px solid var(--gold-line);
+        }
+        .footer-nav-list { display: flex; flex-direction: column; gap: .7rem; }
+        .footer-nav-list a { color: var(--muted); font-size: .875rem; transition: color var(--t); }
+        .footer-nav-list a:hover { color: var(--gold); }
+        .contact-row { display: flex; gap: .85rem; align-items: flex-start; margin-bottom: 1.1rem; }
+        .c-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+        .c-text { color: var(--muted); font-size: .875rem; line-height: 1.55; }
+        .c-text a { color: var(--muted); transition: color var(--t); }
+        .c-text a:hover { color: var(--gold); }
+        .footer-bottom {
+            max-width: 1200px; margin: 0 auto; padding: 1.5rem 0 2rem;
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: .75rem;
+            color: rgba(244,241,236,.22); font-size: .8rem;
+        }
+
+        /* ============================================================
+           RESPONSIVE — 1200px
+        ============================================================ */
+        @media (max-width: 1200px) {
+            .eq-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* ============================================================
+           RESPONSIVE — 992px
+        ============================================================ */
+        @media (max-width: 992px) {
+            .nav-center { gap: 1.5rem; }
+            .cap-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .footer-grid > :first-child { grid-column: 1 / -1; }
+        }
+
+        /* ============================================================
+           RESPONSIVE — 768px
+        ============================================================ */
+        @media (max-width: 768px) {
+            .nav-center, .nav-cta { display: none; }
+            .hamburger { display: flex; }
+            .mobile-menu { display: block; }
+
+            /* Timeline collapses to single left-side track */
+            .timeline::before { left: 28px; transform: none; }
+            .tl-item,
+            .tl-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-right: 0;
+                padding-left: 76px;
+            }
+            .tl-node { left: 28px; transform: none; width: 48px; height: 48px; font-size: 1.2rem; }
+            .tl-card { max-width: 100%; transform: translateX(30px) !important; }
+            .tl-item.visible .tl-card { transform: translateX(0) !important; }
+            .tl-card::before,
+            .tl-item:nth-child(even) .tl-card::before {
+                right: auto; left: -47px; width: 45px;
+                background: linear-gradient(to left, rgba(232,160,32,.5), transparent);
+            }
+
+            .quality-grid { grid-template-columns: 1fr; }
+            .quality-card + .quality-card { border-left: 1px solid var(--gold-line); border-top: none; }
+            .quality-arrow { display: none; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .footer-grid > :first-child { grid-column: 1; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+
+            .cert-row { gap: 1rem; }
+        }
+
+        /* ============================================================
+           RESPONSIVE — 480px
+        ============================================================ */
+        @media (max-width: 480px) {
+            .navbar { padding: 0 1.25rem; }
+            .page-title { font-size: 2.6rem; letter-spacing: 3px; }
+            .eq-grid { grid-template-columns: 1fr; }
+            .cap-grid { grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+            .cert-row { flex-direction: column; align-items: stretch; }
+            .cert-card { max-width: 100%; min-width: unset; }
+            .tl-specs { grid-template-columns: 1fr; }
+            .cta-inner { padding: 0 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================================================================
+     NAVBAR
+================================================================ -->
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">DAEWOO PACK</a>
+
+    <ul class="nav-center">
+        <li><a href="mahsulotlar.html">Mahsulotlar</a></li>
+        <li><a href="index.html#partners">Hamkorlar</a></li>
+        <li><a href="ishlab-chiqarish.html" class="active">Ishlab chiqarish</a></li>
+        <li><a href="index.html#footer">Haqimizda</a></li>
+    </ul>
+
+    <a href="aloqa.html" class="nav-cta">Bog&lsquo;lanish</a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="mahsulotlar.html">Mahsulotlar</a>
+        <a href="index.html#partners">Hamkorlar</a>
+        <a href="ishlab-chiqarish.html" class="active">Ishlab chiqarish</a>
+        <a href="index.html#footer">Haqimizda</a>
+    </div>
+</nav>
+
+
+<!-- ================================================================
+     PAGE HERO  (40vh)
+================================================================ -->
+<section class="page-hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-industrial"></div>
+    <div class="hero-vignette"></div>
+    <div class="page-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Bosh sahifa</a>
+            <span>&rsaquo;</span>
+            <span>Ishlab chiqarish</span>
+        </nav>
+        <h1 class="page-title">ISHLAB CHIQARISH</h1>
+        <p class="page-subtitle">Zamonaviy texnologiya va 15 yillik tajriba</p>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     PROCESS TIMELINE
+================================================================ -->
+<section class="process-section" id="processSection">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Bizning jarayon</span>
+            <h2 class="section-title">ISHLAB CHIQARISH JARAYONI</h2>
+            <p class="section-sub">Xom ashyodan tayyor mahsulotgacha — har bir bosqich nazorat ostida</p>
+        </div>
+    </div>
+    <div class="timeline" id="processTimeline">
+        <!-- Populated by JS -->
+    </div>
+</section>
+
+
+<!-- ================================================================
+     EQUIPMENT SECTION
+================================================================ -->
+<section class="equipment-section" id="equipmentSection">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Texnika parki</span>
+            <h2 class="section-title">JIHOZLARIMIZ</h2>
+            <p class="section-sub">Zamonaviy Yevropa va Osiyo ishlab chiqaruvchilarining eng yangi jihozlari</p>
+        </div>
+        <div class="eq-grid" id="equipmentGrid">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     CAPACITY STATS  (gold background)
+================================================================ -->
+<section class="capacity-section" id="capacitySection">
+    <div class="container">
+        <div class="cap-grid">
+            <div class="cap-item">
+                <div class="cap-number" data-target="5000" data-suffix=" dona/soat">0</div>
+                <div class="cap-divider"></div>
+                <div class="cap-label">Ishlab chiqarish tezligi</div>
+            </div>
+            <div class="cap-item">
+                <div class="cap-number" data-target="10" data-suffix="M+" data-float="false">0</div>
+                <div class="cap-divider"></div>
+                <div class="cap-label">Yillik ishlab chiqarish hajmi</div>
+            </div>
+            <div class="cap-item">
+                <div class="cap-number" data-target="12" data-suffix=" bosqich">0</div>
+                <div class="cap-divider"></div>
+                <div class="cap-label">Sifat nazorat bosqichlari</div>
+            </div>
+            <div class="cap-item">
+                <div class="cap-number" data-target="99.9" data-suffix="%" data-float="true">0</div>
+                <div class="cap-divider"></div>
+                <div class="cap-label">Aniqlik darajasi</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     CERTIFICATES SECTION
+================================================================ -->
+<section class="cert-section" id="certSection">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Sifat kafolati</span>
+            <h2 class="section-title">SERTIFIKATLAR VA STANDARTLAR</h2>
+            <p class="section-sub">Xalqaro va milliy sifat standartlariga to&lsquo;liq muvofiqlik</p>
+        </div>
+        <div class="cert-row" id="certRow">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     QUALITY PROCESS  (3-column visual)
+================================================================ -->
+<section class="quality-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">3 bosqichli nazorat</span>
+            <h2 class="section-title">SIFAT NAZORAT TIZIMI</h2>
+            <p class="section-sub">Har bir mahsulot uchta mustaqil tekshiruv bosqichidan o&lsquo;tadi</p>
+        </div>
+        <div class="quality-grid" id="qualityGrid">
+            <span class="quality-arrow">&rsaquo;</span>
+            <span class="quality-arrow">&rsaquo;</span>
+
+            <!-- 01 -->
+            <div class="quality-card">
+                <div class="quality-num">01</div>
+                <svg class="quality-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+                    <polyline points="7.5 4.21 12 6.81 16.5 4.21"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                <div class="quality-title">KIRUVCHI NAZORAT</div>
+                <p class="quality-desc">Har partiya xom ashyo laboratoriyamizda tekshiriladi. Zichlik, namlik va mustahkamlik parametrlari ISO 9001 standartiga mos kelishi talab etiladi.</p>
+            </div>
+
+            <!-- 02 -->
+            <div class="quality-card">
+                <div class="quality-num">02</div>
+                <svg class="quality-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <div class="quality-title">JARAYON NAZORATI</div>
+                <p class="quality-desc">Ishlab chiqarish davomida real-vaqt monitoring tizimi orqali har bir bosqich nazorat qilinadi. CNC aniqlik, bosma va yig'ish parametrlari doimiy kuzatiladi.</p>
+            </div>
+
+            <!-- 03 -->
+            <div class="quality-card">
+                <div class="quality-num">03</div>
+                <svg class="quality-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <div class="quality-title">CHIQUVCHI NAZORAT</div>
+                <p class="quality-desc">Tayyor mahsulot 12 bosqichli final tekshiruvdan o'tadi: o'lcham, bosma sifati, mustahkamlik va tashqi ko'rinish. Faqat 100% muvofiq mahsulot yetkazib beriladi.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     CTA SECTION
+================================================================ -->
+<section class="cta-section">
+    <div class="cta-inner">
+        <h2 class="cta-title">ISHLAB CHIQARISH QUVVATIMIZ HAQIDA BATAFSIL</h2>
+        <p class="cta-sub">Custom buyurtmalar uchun texnik maslahat oling. Mutaxassisimiz sizning talablaringizga mos ishlab chiqarish rejasini tuzishda yordam beradi.</p>
+        <a href="aloqa.html" class="btn btn-gold">Menejer bilan bog&lsquo;lanish</a>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <div class="footer-logo">DAEWOO PACK</div>
+            <p class="footer-tagline">
+                Стабильная, надежная компания, чутко реагирующая на изменения рыночной конъюнктуры и потребности партнеров.
+            </p>
+            <a href="https://instagram.com/daewoopack.uz" target="_blank" rel="noopener" class="footer-ig">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5"/>
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+                @daewoopack.uz
+            </a>
+        </div>
+
+        <div class="footer-col">
+            <h4>SAHIFALAR</h4>
+            <ul class="footer-nav-list">
+                <li><a href="mahsulotlar.html">Mahsulotlar</a></li>
+                <li><a href="index.html#partners">Hamkorlar</a></li>
+                <li><a href="ishlab-chiqarish.html">Ishlab chiqarish</a></li>
+                <li><a href="index.html#footer">Haqimizda</a></li>
+                <li><a href="aloqa.html">Bog&lsquo;lanish</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>BOG&lsquo;LANISH</h4>
+            <div class="contact-row">
+                <span class="c-icon">📍</span>
+                <div class="c-text">Бектемирский р-н, ул. Ю. Чирчик 72<br>Toshkent, 100182</div>
+            </div>
+            <div class="contact-row">
+                <span class="c-icon">📞</span>
+                <div class="c-text"><a href="tel:+998900170109">+998 90 017 01 09</a></div>
+            </div>
+            <div class="contact-row">
+                <span class="c-icon">📸</span>
+                <div class="c-text">
+                    <a href="https://instagram.com/daewoopack.uz" target="_blank" rel="noopener">@daewoopack.uz</a>
+                </div>
+            </div>
+            <div class="contact-row">
+                <span class="c-icon">🕐</span>
+                <div class="c-text">
+                    Dush&ndash;Juma: 8:00&ndash;17:00<br>
+                    Shanba: 9:00&ndash;15:00<br>
+                    Yakshanba: Dam olish
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>&copy; 2025 DAEWOO PACK. Barcha huquqlar himoyalangan.</span>
+        <span>ИП ООО &ldquo;DAEWOO PACK&rdquo; &middot; Toshkent, O&lsquo;zbekiston</span>
+    </div>
+</footer>
+
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+(function () {
+    'use strict';
+
+    const API_BASE = 'http://localhost:5000';
+
+    /* ── SVG icons per process step (order matches seed data) ── */
+    const PROCESS_ICONS = [
+        /* 1 — Xom Ashyo Qabul — Warehouse */
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+        /* 2 — Dizayn va Kesish — Scissors/Cut */
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>',
+        /* 3 — Bosma — Printer */
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+        /* 4 — Yigʻish — Layers/Stack */
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+        /* 5 — Sifat Nazorati — Shield Check */
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+        /* 6 — Qadoqlash — Truck */
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+    ];
+
+    /* ── SVG icons per equipment card ── */
+    const EQ_ICONS = [
+        /* CNC — Gear radial */
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>',
+        /* Flexo — Printer with color line */
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/><line x1="10" y1="17" x2="14" y2="17"/></svg>',
+        /* Assembly — CPU/chip */
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="14" x2="22" y2="14"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="14" x2="4" y2="14"/></svg>',
+        /* Quality — Eye */
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+    ];
+
+    /* ── Fallback datasets ── */
+    const FB_PROCESSES = [
+        { _id:'p1', title:'Xom Ashyo Qabul',          order:1, description:"Yuqori sifatli karton va gofrokarton xom ashyolari maxsus yetkazib beruvchilardan qabul qilinadi va sifat nazoratidan o'tkaziladi",                specs:[{key:'Standart',value:'ISO 9001'},{key:'Tekshiruv',value:'Har partiyada'}] },
+        { _id:'p2', title:'Dizayn va Kesish',          order:2, description:"Zamonaviy CNC mashinalar yordamida mijoz talabiga ko'ra aniq o'lchamlarda kesish amalga oshiriladi",                                           specs:[{key:'Aniqlik',value:'±0.5mm'},{key:"Max o'lcham",value:'2000x3000mm'}] },
+        { _id:'p3', title:'Bosma (Printing)',           order:3, description:'4 rangdan 6 ranggacha flexo bosma texnologiyasi. Yuqori sifatli rang va aniq chop etish',                                                      specs:[{key:'Texnologiya',value:'Flexo 6 rang'},{key:'Sifat',value:'300 DPI'}] },
+        { _id:'p4', title:"Yig'ish va Shakllantirish", order:4, description:"Avtomatlashtirilgan yig'ish liniyalari yordamida korobkalar aniq shakllantiriladi",                                                             specs:[{key:'Tezlik',value:'5000 dona/soat'},{key:'Avtomatlashtirish',value:'95%'}] },
+        { _id:'p5', title:'Sifat Nazorati',            order:5, description:"Har bir partiya 12 bosqichli sifat nazoratidan o'tadi. Og'irlik, o'lcham, bosma sifati tekshiriladi",                                          specs:[{key:'Tekshiruv bosqichlari',value:'12'},{key:'Rad etish foizi',value:'<0.1%'}] },
+        { _id:'p6', title:'Qadoqlash va Yetkazish',    order:6, description:"Tayyor mahsulotlar shtabellanadi, qadoqlanadi va Toshkent bo'ylab yetkazib beriladi",                                                           specs:[{key:'Yetkazib berish',value:'1-3 ish kuni'},{key:'Min buyurtma',value:'100 dona'}] },
+    ];
+
+    const FB_EQUIPMENT = [
+        { _id:'e1', title:'CNC Kesish Mashinasi',      description:'Yuqori aniqlikdagi avtomatik kesish uchun',      specs:[{key:'Ishlab chiqaruvchi',value:'Xitoy/Yevropa'},{key:'Aniqlik',value:'±0.5mm'},{key:"O'lcham",value:'2000x3000mm max'}] },
+        { _id:'e2', title:'Flexo Bosma Liniyasi',      description:'6 rangli yuqori sifatli bosma uchun',           specs:[{key:'Ranglar',value:'6 ta'},{key:'Tezlik',value:'200m/min'},{key:'Sifat',value:'300 DPI'}] },
+        { _id:'e3', title:"Avtomatik Yig'ish Liniyasi",description:"Yuqori tezlikdagi korobka yig'ish",             specs:[{key:'Tezlik',value:'5000 dona/soat'},{key:'Avtomatlashtirish',value:'95%'}] },
+        { _id:'e4', title:'Sifat Nazorat Tizimi',      description:"Avtomatik o'lcham va sifat tekshiruvi",         specs:[{key:'Tekshiruv',value:'Real-time'},{key:'Aniqlik',value:'99.9%'}] },
+    ];
+
+    const FB_CERTS = [
+        { _id:'c1', title:'ISO 9001:2015', description:'Sifat menejmenti tizimi sertifikati' },
+        { _id:'c2', title:'GOST R',        description:'Rossiya standartlariga muvofiqlik' },
+        { _id:'c3', title:'UzStandard',    description:"O'zbekiston milliy standartlari" },
+    ];
+
+    /* ── Render process timeline ── */
+    function renderTimeline(items) {
+        const el = document.getElementById('processTimeline');
+        if (!el || !items.length) return;
+
+        el.innerHTML = items.map(function(item, idx) {
+            var icon   = PROCESS_ICONS[idx] || PROCESS_ICONS[PROCESS_ICONS.length - 1];
+            var step   = item.order || (idx + 1);
+            var specs  = (item.specs || []).map(function(s) {
+                return '<div class="tl-spec"><span class="tl-spec-key">' + esc(s.key) + '</span><span class="tl-spec-val">' + esc(s.value) + '</span></div>';
+            }).join('');
+
+            return (
+                '<div class="tl-item" data-idx="' + idx + '">' +
+                    '<div class="tl-node">' + step + '</div>' +
+                    '<div class="tl-card">' +
+                        '<div class="tl-icon-wrap">' + icon + '</div>' +
+                        '<div class="tl-step-badge">Qadam ' + step + '</div>' +
+                        '<h3 class="tl-title">' + esc(item.title) + '</h3>' +
+                        '<p class="tl-desc">' + esc(item.description || '') + '</p>' +
+                        (specs ? '<div class="tl-specs">' + specs + '</div>' : '') +
+                    '</div>' +
+                '</div>'
+            );
+        }).join('');
+
+        initTimelineObserver();
+    }
+
+    /* ── Render equipment grid ── */
+    function renderEquipment(items) {
+        var el = document.getElementById('equipmentGrid');
+        if (!el || !items.length) return;
+
+        el.innerHTML = items.map(function(item, idx) {
+            var icon  = EQ_ICONS[idx] || EQ_ICONS[EQ_ICONS.length - 1];
+            var specs = (item.specs || []).map(function(s) {
+                return '<div class="eq-spec"><span class="eq-spec-key">' + esc(s.key) + '</span><span class="eq-spec-val">' + esc(s.value) + '</span></div>';
+            }).join('');
+
+            return (
+                '<div class="eq-card">' +
+                    '<div class="eq-icon-wrap">' + icon + '</div>' +
+                    '<div class="eq-name">' + esc(item.title) + '</div>' +
+                    '<p class="eq-desc">' + esc(item.description || '') + '</p>' +
+                    (specs ? '<div class="eq-specs">' + specs + '</div>' : '') +
+                '</div>'
+            );
+        }).join('');
+    }
+
+    /* ── Render certificates ── */
+    function renderCerts(items) {
+        var el = document.getElementById('certRow');
+        if (!el || !items.length) return;
+
+        var shield =
+            '<svg class="cert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' +
+                '<polyline points="9 12 11 14 15 10"/>' +
+            '</svg>';
+
+        el.innerHTML = items.map(function(item) {
+            return (
+                '<div class="cert-card">' +
+                    shield +
+                    '<div class="cert-name">' + esc(item.title) + '</div>' +
+                    '<p class="cert-desc">' + esc(item.description || '') + '</p>' +
+                    '<div class="cert-badge">&#10003; Tasdiqlangan</div>' +
+                '</div>'
+            );
+        }).join('');
+    }
+
+    /* ── HTML escape helper ── */
+    function esc(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    /* ── IntersectionObserver for timeline slide-in ── */
+    function initTimelineObserver() {
+        var items = document.querySelectorAll('.tl-item');
+        if (!items.length) return;
+
+        var io = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        items.forEach(function(item) { io.observe(item); });
+    }
+
+    /* ── Animated counters (capacity section) ── */
+    function initCounters() {
+        var els = document.querySelectorAll('[data-target]');
+        if (!els.length) return;
+
+        var io = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting) return;
+                io.unobserve(entry.target);
+
+                var el       = entry.target;
+                var target   = parseFloat(el.dataset.target);
+                var suffix   = el.dataset.suffix || '';
+                var isFloat  = el.dataset.float === 'true';
+                var duration = 1900;
+                var start    = performance.now();
+
+                function tick(now) {
+                    var pct   = Math.min((now - start) / duration, 1);
+                    var ease  = 1 - Math.pow(1 - pct, 3);
+                    var val   = target * ease;
+                    var disp;
+
+                    if (isFloat) {
+                        disp = val.toFixed(1);
+                    } else {
+                        disp = Math.round(val).toLocaleString('uz-UZ');
+                    }
+
+                    el.textContent = disp + suffix;
+                    if (pct < 1) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+            });
+        }, { threshold: 0.5 });
+
+        els.forEach(function(el) { io.observe(el); });
+    }
+
+    /* ── Navbar scroll class ── */
+    function initNavbar() {
+        var nb = document.getElementById('navbar');
+        function onScroll() { nb.classList.toggle('scrolled', window.scrollY > 20); }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    }
+
+    /* ── Hamburger ── */
+    function initHamburger() {
+        var btn  = document.getElementById('hamburger');
+        var menu = document.getElementById('mobileMenu');
+        if (!btn || !menu) return;
+
+        btn.addEventListener('click', function() {
+            var open = btn.classList.toggle('open');
+            menu.classList.toggle('open', open);
+            btn.setAttribute('aria-expanded', String(open));
+        });
+        menu.querySelectorAll('a').forEach(function(a) {
+            a.addEventListener('click', function() {
+                btn.classList.remove('open');
+                menu.classList.remove('open');
+                btn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
+    /* ── Fetch helper with fallback ── */
+    function loadSection(type, fallback, render) {
+        fetch(API_BASE + '/api/manufacturing?type=' + type)
+            .then(function(r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            })
+            .then(function(json) {
+                render((json.success && json.data && json.data.length) ? json.data : fallback);
+            })
+            .catch(function() {
+                render(fallback);
+            });
+    }
+
+    /* ── Bootstrap ── */
+    document.addEventListener('DOMContentLoaded', function() {
+        initNavbar();
+        initHamburger();
+        initCounters();
+
+        loadSection('process',     FB_PROCESSES, renderTimeline);
+        loadSection('equipment',   FB_EQUIPMENT, renderEquipment);
+        loadSection('certificate', FB_CERTS,     renderCerts);
+    });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulotlar — DAEWOO PACK</title>
+    <meta name="description" content="DAEWOO PACK mahsulotlari: tamaki, ichimlik, oziq-ovqat va custom qadoqlash. UzBat, Pepsi uchun premium yechimlari.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           CUSTOM PROPERTIES  (matches index.html)
+        ============================================================ */
+        :root {
+            --bg:        #0D1B2A;
+            --bg-2:      #0a1622;
+            --bg-card:   #132030;
+            --p-card:    #161F2E;
+            --gold:      #E8A020;
+            --gold-dim:  rgba(232, 160, 32, 0.16);
+            --gold-line: rgba(232, 160, 32, 0.25);
+            --cream:     #F4F1EC;
+            --muted:     rgba(244, 241, 236, 0.55);
+            --white:     #ffffff;
+            --t:         0.3s ease;
+            --font-h:    'Bebas Neue', cursive;
+            --font-b:    'Nunito', sans-serif;
+            --nav-h:     72px;
+            --filter-h:  64px;
+        }
+
+        /* ============================================================
+           RESET & BASE
+        ============================================================ */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: var(--font-b);
+            background: var(--bg);
+            color: var(--cream);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        /* ============================================================
+           BUTTONS
+        ============================================================ */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: .7rem 1.6rem;
+            font-family: var(--font-b); font-weight: 800; font-size: .85rem;
+            letter-spacing: .4px; border-radius: 3px; border: 2px solid transparent;
+            transition: var(--t); white-space: nowrap; cursor: pointer;
+        }
+        .btn-gold { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+        .btn-gold:hover { background: transparent; color: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,160,32,.3); }
+        .btn-outline { background: transparent; color: var(--cream); border-color: rgba(244,241,236,.3); }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+        .btn-dark { background: var(--bg); color: var(--white); border-color: var(--bg); }
+        .btn-dark:hover { background: transparent; color: var(--bg); }
+
+        /* ============================================================
+           NAVBAR
+        ============================================================ */
+        .navbar {
+            position: fixed; inset: 0 0 auto; z-index: 900;
+            height: var(--nav-h);
+            padding: 0 2.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: background .3s ease, box-shadow .3s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(10,22,34,.97);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 4px 30px rgba(0,0,0,.4);
+            border-bottom: 1px solid var(--gold-line);
+        }
+        .nav-logo { font-family: var(--font-h); font-size: 1.75rem; color: var(--gold); letter-spacing: 3px; }
+        .nav-center { display: flex; gap: 2.25rem; align-items: center; }
+        .nav-center a {
+            font-size: .85rem; font-weight: 700; color: var(--cream);
+            letter-spacing: .5px; position: relative; transition: color var(--t);
+        }
+        .nav-center a::after {
+            content:''; position:absolute; left:0; bottom:-5px;
+            width:0; height:2px; background:var(--gold); transition:width var(--t);
+        }
+        .nav-center a:hover, .nav-center a.active { color: var(--gold); }
+        .nav-center a.active::after, .nav-center a:hover::after { width: 100%; }
+        .nav-cta {
+            padding: .5rem 1.35rem; font-size: .85rem; font-weight: 800;
+            color: var(--gold); border: 2px solid var(--gold); border-radius: 3px;
+            transition: var(--t);
+        }
+        .nav-cta:hover { background: var(--gold); color: var(--bg); }
+
+        .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+        .hamburger span { display:block; width:26px; height:2px; background:var(--gold); border-radius:2px; transition:var(--t); }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+        .mobile-menu {
+            display:none; position:absolute; top:100%; left:0; right:0;
+            background:rgba(10,22,34,.98); backdrop-filter:blur(14px);
+            border-bottom:1px solid var(--gold-line); padding:0 2rem;
+            max-height:0; overflow:hidden; transition:max-height .4s ease, padding .4s ease;
+        }
+        .mobile-menu.open { max-height:400px; padding:1.5rem 2rem; }
+        .mobile-menu a { display:block; padding:.7rem 0; font-size:1rem; font-weight:700; color:var(--cream); border-bottom:1px solid rgba(255,255,255,.05); transition:color var(--t); }
+        .mobile-menu a:hover, .mobile-menu a.active { color:var(--gold); }
+
+        /* ============================================================
+           PAGE HERO  (40vh)
+        ============================================================ */
+        .page-hero {
+            height: 40vh; min-height: 300px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            background: var(--bg);
+            padding-top: var(--nav-h);
+        }
+        .hero-grid-bg {
+            position: absolute; inset: -60px;
+            background-image:
+                linear-gradient(rgba(232,160,32,.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(232,160,32,.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridDrift 25s linear infinite;
+        }
+        @keyframes gridDrift { from{transform:translate(0,0)} to{transform:translate(60px,60px)} }
+
+        .hero-vignette {
+            position:absolute; inset:0;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(13,27,42,.8) 100%);
+        }
+        .page-hero-content {
+            position:relative; z-index:2; text-align:center; padding:0 2rem;
+        }
+        .breadcrumb {
+            display:flex; align-items:center; justify-content:center; gap:.5rem;
+            font-size:.78rem; font-weight:700; color:var(--muted);
+            letter-spacing:1px; margin-bottom:1.25rem;
+        }
+        .breadcrumb a { color:var(--gold); transition:opacity var(--t); }
+        .breadcrumb a:hover { opacity:.75; }
+        .breadcrumb span { opacity:.4; }
+        .page-title {
+            font-family: var(--font-h); font-size: clamp(2.8rem,6vw,5rem);
+            color: var(--white); letter-spacing: 3px; line-height:1.02;
+        }
+        .page-title em { font-style:normal; color:var(--gold); }
+        .page-subtitle {
+            font-size:.95rem; color:var(--muted); margin-top:.9rem; font-weight:400; line-height:1.65;
+        }
+
+        /* ============================================================
+           FILTER BAR  (sticky)
+        ============================================================ */
+        .filter-bar {
+            position: sticky; top: var(--nav-h); z-index: 800;
+            background: rgba(10,22,34,.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--gold-line);
+            padding: 0 2rem;
+            height: var(--filter-h);
+            display: flex; align-items: center;
+        }
+        .filter-inner {
+            max-width: 1200px; width:100%; margin:0 auto;
+            display: flex; align-items:center; justify-content:space-between; gap:1rem;
+        }
+        .filter-pills { display:flex; gap:.5rem; flex-wrap:wrap; flex:1; }
+        .filter-btn {
+            padding: .4rem 1.1rem;
+            font-family: var(--font-b); font-size:.78rem; font-weight:800;
+            letter-spacing:1.5px; text-transform:uppercase;
+            color: var(--muted);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 20px; cursor:pointer;
+            transition: color var(--t), border-color var(--t), background var(--t);
+        }
+        .filter-btn:hover { color: var(--cream); border-color: rgba(255,255,255,.3); }
+        .filter-btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+
+        .search-wrap {
+            display:flex; align-items:center; gap:.5rem;
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 4px;
+            padding: .4rem .85rem;
+            flex-shrink: 0;
+            transition: border-color var(--t);
+        }
+        .search-wrap:focus-within { border-color: var(--gold); }
+        .search-wrap svg { color: var(--muted); flex-shrink:0; }
+        .search-input {
+            background: transparent; border:none; outline:none;
+            font-family: var(--font-b); font-size:.82rem; font-weight:600;
+            color: var(--cream); width: 180px;
+        }
+        .search-input::placeholder { color: var(--muted); }
+
+        /* ============================================================
+           RESULTS BAR
+        ============================================================ */
+        .results-bar {
+            display:flex; align-items:center; justify-content:space-between;
+            padding: 1.5rem 0 1.25rem;
+        }
+        .result-count {
+            font-size:.82rem; font-weight:700; color:var(--muted);
+            letter-spacing:1px; text-transform:uppercase;
+        }
+        .result-count strong { color:var(--gold); }
+
+        /* ============================================================
+           PRODUCTS SECTION
+        ============================================================ */
+        .products-section {
+            padding: 3rem 2rem 6rem;
+            background: var(--bg);
+            min-height: 60vh;
+        }
+
+        /* ── Grid ── */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        /* ── Product card ── */
+        .p-card {
+            background: var(--p-card);
+            border: 1px solid var(--gold-line);
+            border-top: 3px solid var(--gold);
+            padding: 1.75rem;
+            display: flex; flex-direction: column; gap:.9rem;
+            transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+            position: relative; overflow:hidden;
+        }
+        .p-card::after {
+            content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+            background:var(--gold); transform:scaleX(0); transform-origin:left;
+            transition:transform .45s ease;
+        }
+        .p-card:hover { transform:translateY(-8px); box-shadow:0 22px 55px rgba(232,160,32,.18); border-color:rgba(232,160,32,.5); }
+        .p-card:hover::after { transform:scaleX(1); }
+
+        /* Badges row */
+        .p-badges { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+
+        /* Category badges */
+        .cat-badge {
+            display:inline-block; font-size:.65rem; font-weight:800;
+            letter-spacing:2px; text-transform:uppercase;
+            padding:.22rem .75rem; border-radius:2px;
+        }
+        .cat-tamaki     { background:rgba(217,119,6,.18);   color:#FBBF24; border:1px solid rgba(217,119,6,.4); }
+        .cat-ichimlik   { background:rgba(37,99,235,.18);   color:#93C5FD; border:1px solid rgba(37,99,235,.4); }
+        .cat-oziq-ovqat { background:rgba(5,150,105,.18);   color:#6EE7B7; border:1px solid rgba(5,150,105,.4); }
+        .cat-sanoat     { background:rgba(100,116,139,.18); color:#94A3B8; border:1px solid rgba(100,116,139,.4); }
+        .cat-custom     { background:rgba(124,58,237,.18);  color:#C4B5FD; border:1px solid rgba(124,58,237,.4); }
+
+        /* Partner badge */
+        .partner-badge {
+            display:inline-block; font-size:.65rem; font-weight:800; letter-spacing:2px; text-transform:uppercase;
+            padding:.22rem .75rem; border-radius:2px;
+            background:var(--gold-dim); color:var(--gold); border:1px solid var(--gold-line);
+        }
+
+        /* Icon */
+        .p-icon {
+            width:52px; height:52px; color:var(--gold);
+            transition:transform var(--t);
+        }
+        .p-card:hover .p-icon { transform:scale(1.08) rotate(-3deg); }
+
+        /* Text */
+        .p-name { font-family:var(--font-h); font-size:1.45rem; color:var(--white); letter-spacing:1px; line-height:1.05; }
+        .p-desc { font-size:.85rem; color:var(--muted); line-height:1.6; flex:1; }
+
+        /* Meta */
+        .p-meta { display:flex; flex-direction:column; gap:.55rem; }
+        .meta-row { display:flex; align-items:flex-start; gap:.5rem; flex-wrap:wrap; }
+        .meta-key { font-size:.72rem; font-weight:800; color:var(--muted); letter-spacing:1px; text-transform:uppercase; flex-shrink:0; padding-top:2px; }
+        .meta-val { font-size:.82rem; color:var(--cream); font-weight:600; }
+        .meta-val.gold { color:var(--gold); }
+
+        /* Size pills */
+        .size-pills { display:flex; flex-wrap:wrap; gap:.35rem; }
+        .size-pill {
+            font-size:.68rem; font-weight:700; color:var(--muted);
+            background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+            padding:.18rem .55rem; border-radius:2px;
+        }
+
+        /* Card actions */
+        .p-actions { display:flex; gap:.75rem; margin-top:auto; padding-top:.25rem; }
+        .p-actions .btn { flex:1; font-size:.8rem; padding:.65rem 1rem; }
+
+        /* ============================================================
+           SKELETON CARDS
+        ============================================================ */
+        .sk-card {
+            background: var(--p-card);
+            border:1px solid rgba(232,160,32,.1); border-top:3px solid rgba(232,160,32,.2);
+            padding:1.75rem; display:flex; flex-direction:column; gap:1rem;
+        }
+        .sk-block {
+            border-radius:3px;
+            background: linear-gradient(90deg, #1a2535 25%, #22304a 50%, #1a2535 75%);
+            background-size:200% 100%;
+            animation:shimmer 1.6s ease-in-out infinite;
+        }
+        @keyframes shimmer { from{background-position:200% 0} to{background-position:-200% 0} }
+
+        .sk-badges { height:22px; width:120px; }
+        .sk-icon   { width:52px; height:52px; border-radius:4px; }
+        .sk-title  { height:26px; width:80%; }
+        .sk-body   { height:14px; width:100%; }
+        .sk-body-s { height:14px; width:65%; }
+        .sk-meta   { display:flex; flex-direction:column; gap:.5rem; }
+        .sk-meta-l { height:13px; width:90%; }
+        .sk-meta-s { height:13px; width:70%; }
+        .sk-actions { display:flex; gap:.75rem; margin-top:.25rem; }
+        .sk-btn    { flex:1; height:38px; border-radius:3px; }
+
+        /* ============================================================
+           EMPTY STATE
+        ============================================================ */
+        .empty-state {
+            grid-column:1/-1;
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            padding:5rem 2rem; text-align:center; gap:1.25rem;
+            color:var(--muted);
+        }
+        .empty-state svg { opacity:.3; }
+        .empty-state h3 { font-family:var(--font-h); font-size:1.8rem; color:var(--cream); letter-spacing:2px; }
+        .empty-state p  { font-size:.9rem; }
+        .empty-state button { margin-top:.5rem; }
+
+        /* ============================================================
+           MODAL
+        ============================================================ */
+        .modal-overlay {
+            position:fixed; inset:0; z-index:1000;
+            background:rgba(0,0,0,.88);
+            display:flex; align-items:center; justify-content:center;
+            padding:1.5rem;
+            opacity:0; visibility:hidden;
+            transition:opacity .3s ease, visibility .3s ease;
+        }
+        .modal-overlay.open { opacity:1; visibility:visible; }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-line);
+            border-top: 3px solid var(--gold);
+            max-width: 620px; width:100%;
+            max-height: 88vh; overflow-y:auto;
+            padding: 2.5rem;
+            position: relative;
+            transform: scale(.9) translateY(24px);
+            transition: transform .35s ease;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold-line) transparent;
+        }
+        .modal-overlay.open .modal-box { transform: scale(1) translateY(0); }
+
+        .modal-close {
+            position:absolute; top:1.25rem; right:1.25rem;
+            width:32px; height:32px;
+            display:flex; align-items:center; justify-content:center;
+            color:var(--muted); border:1px solid rgba(255,255,255,.1); border-radius:3px;
+            cursor:pointer; transition:var(--t);
+        }
+        .modal-close:hover { color:var(--white); border-color:var(--gold); }
+
+        .modal-badges { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.1rem; }
+        .modal-title  { font-family:var(--font-h); font-size:2rem; color:var(--white); letter-spacing:1.5px; margin-bottom:.75rem; line-height:1.05; }
+        .modal-desc   { font-size:.9rem; color:var(--muted); line-height:1.7; margin-bottom:1.75rem; }
+
+        .modal-details {
+            display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;
+            background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07);
+            border-radius:3px; padding:1.25rem;
+            margin-bottom:1.75rem;
+        }
+        .detail-block {}
+        .detail-label { display:block; font-size:.7rem; font-weight:800; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:.35rem; }
+        .detail-value { font-size:.9rem; color:var(--cream); font-weight:700; }
+        .detail-value.gold { color:var(--gold); }
+
+        .modal-sizes-section { margin-bottom:1.75rem; }
+        .modal-sizes-section .detail-label { margin-bottom:.6rem; }
+        .modal-size-pills { display:flex; flex-wrap:wrap; gap:.5rem; }
+        .modal-size-pill {
+            font-family:var(--font-b); font-size:.8rem; font-weight:700;
+            color:var(--muted); background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.1); padding:.4rem 1rem; border-radius:3px;
+            cursor:pointer; transition:var(--t);
+        }
+        .modal-size-pill:hover { color:var(--cream); border-color:rgba(255,255,255,.25); }
+        .modal-size-pill.active { background:var(--gold-dim); border-color:var(--gold); color:var(--gold); }
+
+        .modal-actions { display:flex; gap:.75rem; flex-wrap:wrap; }
+        .modal-actions .btn { flex:1; min-width:140px; }
+
+        /* ============================================================
+           CUSTOM CTA
+        ============================================================ */
+        .custom-cta {
+            background: var(--gold);
+            padding:4.5rem 2rem; text-align:center;
+            position:relative; overflow:hidden;
+        }
+        .custom-cta::before {
+            content:''; position:absolute; inset:0;
+            background-image:
+                linear-gradient(rgba(13,27,42,.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(13,27,42,.08) 1px, transparent 1px);
+            background-size:40px 40px;
+        }
+        .custom-cta .container { position:relative; }
+        .cta-title { font-family:var(--font-h); font-size:clamp(1.8rem,4vw,3rem); color:var(--bg); letter-spacing:2px; margin-bottom:.75rem; }
+        .cta-sub   { color:rgba(13,27,42,.65); font-size:1rem; font-weight:600; margin-bottom:2rem; }
+
+        /* ============================================================
+           FOOTER
+        ============================================================ */
+        .footer {
+            background:#070e17; padding:5rem 2rem 0;
+            border-top:1px solid var(--gold-line);
+        }
+        .footer-grid {
+            max-width:1200px; margin:0 auto;
+            display:grid; grid-template-columns:2fr 1fr 1.6fr; gap:4rem;
+            padding-bottom:4rem; border-bottom:1px solid rgba(255,255,255,.07);
+        }
+        .footer-logo { font-family:var(--font-h); font-size:2rem; color:var(--gold); letter-spacing:3px; margin-bottom:1rem; }
+        .footer-tagline { color:var(--muted); font-size:.875rem; line-height:1.75; max-width:290px; margin-bottom:1.75rem; }
+        .footer-ig {
+            display:inline-flex; align-items:center; gap:.5rem;
+            color:var(--gold); font-size:.8rem; font-weight:800; letter-spacing:1.5px;
+            border:1px solid var(--gold-line); padding:.4rem 1.1rem; border-radius:3px; transition:var(--t);
+        }
+        .footer-ig:hover { background:var(--gold-dim); border-color:var(--gold); }
+        .footer-col h4 { font-family:var(--font-h); font-size:1.05rem; color:var(--white); letter-spacing:2px; margin-bottom:1.5rem; padding-bottom:.6rem; border-bottom:1px solid var(--gold-line); }
+        .footer-nav-list { display:flex; flex-direction:column; gap:.7rem; }
+        .footer-nav-list a { color:var(--muted); font-size:.875rem; transition:color var(--t); }
+        .footer-nav-list a:hover { color:var(--gold); }
+        .contact-row { display:flex; gap:.85rem; align-items:flex-start; margin-bottom:1.1rem; }
+        .c-icon { font-size:1rem; flex-shrink:0; margin-top:2px; }
+        .c-text { color:var(--muted); font-size:.875rem; line-height:1.55; }
+        .c-text a { color:var(--muted); transition:color var(--t); }
+        .c-text a:hover { color:var(--gold); }
+        .footer-bottom {
+            max-width:1200px; margin:0 auto; padding:1.5rem 0 2rem;
+            display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem;
+            color:rgba(244,241,236,.22); font-size:.8rem;
+        }
+
+        /* ============================================================
+           RESPONSIVE — 992px
+        ============================================================ */
+        @media (max-width:992px) {
+            .products-grid  { grid-template-columns:repeat(2,1fr); }
+            .modal-details  { grid-template-columns:repeat(2,1fr); }
+            .footer-grid    { grid-template-columns:1fr 1fr; }
+            .footer-grid > .footer-brand { grid-column:1/-1; }
+        }
+
+        /* ============================================================
+           RESPONSIVE — 768px
+        ============================================================ */
+        @media (max-width:768px) {
+            .nav-center, .nav-cta { display:none; }
+            .hamburger { display:flex; }
+            .mobile-menu { display:block; }
+
+            .filter-bar  { height:auto; padding:.75rem 1rem; }
+            .filter-inner { flex-direction:column; align-items:stretch; gap:.75rem; }
+            .filter-pills { justify-content:flex-start; }
+            .search-wrap  { width:100%; }
+            .search-input { width:100%; }
+
+            .products-grid { grid-template-columns:1fr; }
+
+            .p-actions { flex-direction:column; }
+            .p-actions .btn { flex:none; width:100%; }
+
+            .footer-grid { grid-template-columns:1fr; gap:2.5rem; }
+            .footer-bottom { flex-direction:column; text-align:center; }
+        }
+
+        /* ============================================================
+           RESPONSIVE — 480px
+        ============================================================ */
+        @media (max-width:480px) {
+            .navbar { padding:0 1.25rem; }
+            .page-title { font-size:2.2rem; }
+            .modal-details { grid-template-columns:1fr; }
+            .modal-box { padding:1.75rem; }
+        }
+
+        /* ============================================================
+           UTILITY
+        ============================================================ */
+        .gold-divider { width:48px; height:2px; background:var(--gold); margin:1rem 0; }
+    </style>
+</head>
+<body>
+
+<!-- ================================================================
+     NAVBAR
+================================================================ -->
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">DAEWOO PACK</a>
+
+    <ul class="nav-center">
+        <li><a href="mahsulotlar.html" class="active">Mahsulotlar</a></li>
+        <li><a href="index.html#partners">Hamkorlar</a></li>
+        <li><a href="index.html#why">Ishlab chiqarish</a></li>
+        <li><a href="index.html#footer">Haqimizda</a></li>
+    </ul>
+
+    <a href="index.html#footer" class="nav-cta">Bog&lsquo;lanish</a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="mahsulotlar.html" class="active">Mahsulotlar</a>
+        <a href="index.html#partners">Hamkorlar</a>
+        <a href="index.html#why">Ishlab chiqarish</a>
+        <a href="index.html#footer">Haqimizda</a>
+    </div>
+</nav>
+
+
+<!-- ================================================================
+     PAGE HERO (40vh)
+================================================================ -->
+<section class="page-hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-vignette"></div>
+    <div class="page-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Bosh sahifa</a>
+            <span>&rsaquo;</span>
+            <span>Mahsulotlar</span>
+        </nav>
+        <h1 class="page-title">MAHSULOT<em>LAR</em>IMIZ</h1>
+        <p class="page-subtitle">Har qanday sanoat uchun professional qadoqlash yechimlari</p>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     FILTER BAR  (sticky)
+================================================================ -->
+<div class="filter-bar" id="filterBar">
+    <div class="filter-inner">
+        <div class="filter-pills" role="group" aria-label="Kategoriya filtri">
+            <button class="filter-btn active" data-cat="all">Barchasi</button>
+            <button class="filter-btn" data-cat="tamaki">Tamaki</button>
+            <button class="filter-btn" data-cat="ichimlik">Ichimlik</button>
+            <button class="filter-btn" data-cat="oziq-ovqat">Oziq-ovqat</button>
+            <button class="filter-btn" data-cat="sanoat">Sanoat</button>
+            <button class="filter-btn" data-cat="custom">Custom</button>
+        </div>
+
+        <div class="search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+                type="search" id="searchInput"
+                class="search-input" placeholder="Mahsulot qidirish…"
+                autocomplete="off" spellcheck="false"
+            >
+        </div>
+    </div>
+</div>
+
+
+<!-- ================================================================
+     PRODUCTS SECTION
+================================================================ -->
+<section class="products-section">
+    <div class="container">
+        <div class="results-bar">
+            <p class="result-count" id="resultCount">&nbsp;</p>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- populated by JS -->
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     PRODUCT DETAIL MODAL
+================================================================ -->
+<div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+        <button class="modal-close" id="modalClose" aria-label="Yopish">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div id="modalBody"><!-- populated by JS --></div>
+    </div>
+</div>
+
+
+<!-- ================================================================
+     CUSTOM ORDER CTA
+================================================================ -->
+<section class="custom-cta">
+    <div class="container">
+        <h2 class="cta-title">STANDART O&lsquo;LCHAM EMAS?</h2>
+        <p class="cta-sub">Biz custom qadoqlash ham qilamiz &mdash; har qanday o&lsquo;lcham, material va dizayn</p>
+        <a href="aloqa.html?type=custom" class="btn btn-dark">Custom buyurtma berish</a>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="footer-logo">DAEWOO PACK</div>
+            <p class="footer-tagline">
+                Стабильная, надежная компания, чутко реагирующая на изменения рыночной конъюнктуры и потребности партнеров.
+            </p>
+            <a href="https://instagram.com/daewoopack.uz" target="_blank" rel="noopener" class="footer-ig">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+                @daewoopack.uz
+            </a>
+        </div>
+
+        <div class="footer-col">
+            <h4>SAHIFALAR</h4>
+            <ul class="footer-nav-list">
+                <li><a href="mahsulotlar.html">Mahsulotlar</a></li>
+                <li><a href="index.html#partners">Hamkorlar</a></li>
+                <li><a href="index.html#why">Ishlab chiqarish</a></li>
+                <li><a href="index.html#footer">Haqimizda</a></li>
+                <li><a href="index.html#footer">Bog&lsquo;lanish</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>BOG&lsquo;LANISH</h4>
+            <div class="contact-row">
+                <span class="c-icon">📍</span>
+                <div class="c-text">Бектемирский р-н, ул. Ю. Чирчик 72<br>Toshkent, 100182</div>
+            </div>
+            <div class="contact-row">
+                <span class="c-icon">📞</span>
+                <div class="c-text"><a href="tel:+998900170109">+998 90 017 01 09</a></div>
+            </div>
+            <div class="contact-row">
+                <span class="c-icon">📸</span>
+                <div class="c-text"><a href="https://instagram.com/daewoopack.uz" target="_blank" rel="noopener">@daewoopack.uz</a></div>
+            </div>
+            <div class="contact-row">
+                <span class="c-icon">🕐</span>
+                <div class="c-text">Dush&ndash;Juma: 8:00&ndash;17:00<br>Shanba: 9:00&ndash;15:00<br>Yakshanba: Dam olish</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>&copy; 2025 DAEWOO PACK. Barcha huquqlar himoyalangan.</span>
+        <span>ИП ООО &ldquo;DAEWOO PACK&rdquo; &middot; Toshkent, O&lsquo;zbekiston</span>
+    </div>
+</footer>
+
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+(function () {
+    'use strict';
+
+    /* ── Config ── */
+    const API_BASE = 'http://localhost:5000';
+
+    /* ── Fallback products (shown when API is unreachable) ── */
+    const FALLBACK = [
+        { id:'f1', name:'Tamaki Qutisi Standard', category:'tamaki', description:"UzBat uchun maxsus 3 qatlamli mikrogofrokarton qutisi. Yuqori mustahkamlik va namdan himoya.", material:'Mikrogofrokarton 3 qatlamli', thickness:'3mm', sizes:['200x100x50mm','250x120x60mm'], minOrder:1000, forPartner:'UzBat', tags:['tamaki','standard'] },
+        { id:'f2', name:'Tamaki Qutisi Premium',  category:'tamaki', description:"5 qatlamli premium tamaki qutisi. UzBat export liniyasi uchun maxsus, litografik bosma bilan.", material:'Mikrogofrokarton 5 qatlamli', thickness:'5mm', sizes:['200x100x50mm'], minOrder:500, forPartner:'UzBat', tags:['tamaki','premium'] },
+        { id:'f3', name:'Pepsi Transport Qutisi', category:'ichimlik', description:"B flute gofrokarton transport qadoqlash. Yuqori yuk ko'tarish imkoniyati, namga chidamli.", material:'Gofrokarton B flute', thickness:'4mm', sizes:['400x300x200mm','500x400x250mm'], minOrder:2000, forPartner:'Pepsi', tags:['ichimlik','transport'] },
+        { id:'f4', name:'Shisha Qadoqlash',       category:'ichimlik', description:"C flute gofrokarton himoya qadoqlash. Ichki bo'linmalar va ko'pirtirilgan qatlam bilan.", material:'Gofrokarton C flute', thickness:'4mm', sizes:['300x200x300mm'], minOrder:1000, tags:['ichimlik','shisha'] },
+        { id:'f5', name:"Oziq-ovqat Qutisi",      category:'oziq-ovqat', description:"Oziq-ovqat sanoati uchun sertifikatlangan pishiq karton. Sanitariya talablariga mos.", material:'Pishiq karton', thickness:'2mm', sizes:['150x100x80mm','200x150x100mm'], minOrder:5000, tags:['oziq-ovqat'] },
+        { id:'f6', name:'Custom Qadoqlash',        category:'custom', description:"Brendingiz va talablaringizga to'liq moslashtirilgan individual qadoqlash. Dizayndan ishlab chiqarishgacha.", material:"Buyurtmaga qarab", thickness:"Buyurtmaga qarab", sizes:["Har qanday o'lcham"], minOrder:100, tags:['custom','individual'] },
+    ];
+
+    /* ── State ── */
+    let activeFilter  = 'all';
+    let searchQuery   = '';
+    let searchTimer   = null;
+    let currentList   = [];
+
+    /* ── Category labels ── */
+    const CAT_LABEL = {
+        tamaki:'Tamaki', ichimlik:'Ichimlik', 'oziq-ovqat':'Oziq-ovqat',
+        sanoat:'Sanoat', custom:'Custom', all:'Barchasi',
+    };
+
+    /* ── Category SVG icons ── */
+    function catIcon(cat) {
+        const attrs = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+        const paths = {
+            tamaki:
+                '<rect x="3" y="3" width="18" height="18" rx="2"/>' +
+                '<path d="M3 9h18M9 3v6M15 3v6M9 15h6M12 12v6"/>',
+            ichimlik:
+                '<path d="M7 2h10l2 7H5L7 2z"/>' +
+                '<path d="M5 9v11a2 2 0 002 2h10a2 2 0 002-2V9"/>' +
+                '<path d="M9 15h6"/>',
+            'oziq-ovqat':
+                '<path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>' +
+                '<polyline points="7.5 4.21 12 6.81 16.5 4.21"/>' +
+                '<line x1="12" y1="22.08" x2="12" y2="12"/>',
+            sanoat:
+                '<rect x="2" y="7" width="20" height="14" rx="2"/>' +
+                '<path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>' +
+                '<line x1="12" y1="12" x2="12" y2="16"/>' +
+                '<line x1="10" y1="14" x2="14" y2="14"/>',
+            custom:
+                '<circle cx="12" cy="12" r="3"/>' +
+                '<path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/>' +
+                '<path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/>',
+        };
+        const d = paths[cat] || paths.custom;
+        return `<svg class="p-icon" ${attrs}>${d}</svg>`;
+    }
+
+    /* ── HTML escape ── */
+    function esc(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    /* ── Update result count ── */
+    function setCount(n) {
+        const el = document.getElementById('resultCount');
+        if (el) el.innerHTML = '<strong>' + n + '</strong> mahsulot topildi';
+    }
+
+    /* ── Skeleton loading ── */
+    function showSkeleton(n) {
+        const grid = document.getElementById('productsGrid');
+        grid.innerHTML = Array(n).fill(0).map(() => `
+            <div class="sk-card">
+                <div class="sk-block sk-badges"></div>
+                <div class="sk-block sk-icon"></div>
+                <div class="sk-block sk-title"></div>
+                <div class="sk-block sk-body"></div>
+                <div class="sk-block sk-body-s"></div>
+                <div class="sk-meta">
+                    <div class="sk-block sk-meta-l"></div>
+                    <div class="sk-block sk-meta-s"></div>
+                    <div class="sk-block sk-meta-l"></div>
+                </div>
+                <div class="sk-actions">
+                    <div class="sk-block sk-btn"></div>
+                    <div class="sk-block sk-btn"></div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    /* ── Single card HTML ── */
+    function cardHTML(p) {
+        const pid   = esc(p._id || p.id || '');
+        const sizes = (p.sizes || []).map(s => `<span class="size-pill">${esc(s)}</span>`).join('');
+        return `
+        <article class="p-card">
+            <div class="p-badges">
+                <span class="cat-badge cat-${esc(p.category)}">${esc(CAT_LABEL[p.category] || p.category)}</span>
+                ${p.forPartner ? `<span class="partner-badge">${esc(p.forPartner)}</span>` : ''}
+            </div>
+
+            ${catIcon(p.category)}
+
+            <h2 class="p-name">${esc(p.name)}</h2>
+            <p class="p-desc">${esc(p.description || '—')}</p>
+
+            <div class="p-meta">
+                ${p.material ? `
+                <div class="meta-row">
+                    <span class="meta-key">Material:</span>
+                    <span class="meta-val">${esc(p.material)}</span>
+                </div>` : ''}
+
+                ${p.sizes && p.sizes.length ? `
+                <div class="meta-row">
+                    <span class="meta-key">O&lsquo;lcham:</span>
+                    <div class="size-pills">${sizes}</div>
+                </div>` : ''}
+
+                ${p.minOrder != null ? `
+                <div class="meta-row">
+                    <span class="meta-key">Min buyurtma:</span>
+                    <span class="meta-val gold">${Number(p.minOrder).toLocaleString()} dona</span>
+                </div>` : ''}
+            </div>
+
+            <div class="p-actions">
+                <button class="btn btn-outline detail-btn" data-id="${pid}">Batafsil</button>
+                <a href="aloqa.html?product=${encodeURIComponent(p.name)}" class="btn btn-gold">Narx so&lsquo;rash</a>
+            </div>
+        </article>`;
+    }
+
+    /* ── Empty state ── */
+    function emptyHTML() {
+        return `
+        <div class="empty-state">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+            <h3>Mahsulot topilmadi</h3>
+            <p>Qidiruv so&lsquo;rovini yoki kategoriya filtrini o&lsquo;zgartiring</p>
+            <button class="btn btn-outline" onclick="resetFilters()">Filtrni tozalash</button>
+        </div>`;
+    }
+
+    /* ── Render cards ── */
+    function renderCards(products) {
+        const grid = document.getElementById('productsGrid');
+        setCount(products.length);
+
+        if (!products.length) {
+            grid.innerHTML = emptyHTML();
+            return;
+        }
+
+        grid.innerHTML = products.map(cardHTML).join('');
+
+        /* bind detail buttons */
+        grid.querySelectorAll('.detail-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var id = btn.dataset.id;
+                var p  = currentList.find(function (x) { return (x._id || x.id) === id; });
+                if (p) openModal(p);
+            });
+        });
+    }
+
+    /* ── Main fetch ── */
+    async function fetchProducts() {
+        showSkeleton(6);
+        const params = new URLSearchParams();
+        if (activeFilter !== 'all') params.set('category', activeFilter);
+        if (searchQuery)            params.set('search',   searchQuery);
+
+        try {
+            const res = await fetch(API_BASE + '/api/products?' + params.toString());
+            if (!res.ok) throw new Error(res.status);
+            const json = await res.json();
+            currentList = json.data || [];
+            renderCards(currentList);
+        } catch (_) {
+            /* fallback: filter static data client-side */
+            currentList = FALLBACK.filter(function (p) {
+                const matchCat    = activeFilter === 'all' || p.category === activeFilter;
+                const q           = searchQuery.toLowerCase();
+                const matchSearch = !q || p.name.toLowerCase().includes(q) ||
+                                    (p.description || '').toLowerCase().includes(q) ||
+                                    (p.tags || []).some(function (t) { return t.toLowerCase().includes(q); });
+                return matchCat && matchSearch;
+            });
+            renderCards(currentList);
+        }
+    }
+
+    /* ── Reset filters ── */
+    window.resetFilters = function () {
+        activeFilter = 'all';
+        searchQuery  = '';
+        document.getElementById('searchInput').value = '';
+        document.querySelectorAll('.filter-btn').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.cat === 'all');
+        });
+        fetchProducts();
+    };
+
+    /* ════════════════════════════════════════
+       MODAL
+    ════════════════════════════════════════ */
+    function modalHTML(p) {
+        const sizePills = (p.sizes || []).map(function (s, i) {
+            return '<button class="modal-size-pill' + (i === 0 ? ' active' : '') + '">' + esc(s) + '</button>';
+        }).join('');
+
+        return `
+            <div class="modal-badges">
+                <span class="cat-badge cat-${esc(p.category)}">${esc(CAT_LABEL[p.category] || p.category)}</span>
+                ${p.forPartner ? `<span class="partner-badge">${esc(p.forPartner)}</span>` : ''}
+            </div>
+
+            <h2 class="modal-title" id="modalTitle">${esc(p.name)}</h2>
+            <p class="modal-desc">${esc(p.description || '—')}</p>
+
+            <div class="modal-details">
+                <div class="detail-block">
+                    <span class="detail-label">Material</span>
+                    <span class="detail-value">${esc(p.material || '—')}</span>
+                </div>
+                <div class="detail-block">
+                    <span class="detail-label">Qalinlik</span>
+                    <span class="detail-value">${esc(p.thickness || '—')}</span>
+                </div>
+                <div class="detail-block">
+                    <span class="detail-label">Min buyurtma</span>
+                    <span class="detail-value gold">${p.minOrder != null ? Number(p.minOrder).toLocaleString() + ' dona' : '—'}</span>
+                </div>
+            </div>
+
+            ${sizePills ? `
+            <div class="modal-sizes-section">
+                <span class="detail-label">O&lsquo;lchamni tanlang:</span>
+                <div class="modal-size-pills">${sizePills}</div>
+            </div>` : ''}
+
+            <div class="modal-actions">
+                <a href="aloqa.html?product=${encodeURIComponent(p.name)}" class="btn btn-gold">Narx so&lsquo;rash</a>
+                <button class="btn btn-outline" onclick="closeModal()">Yopish</button>
+            </div>`;
+    }
+
+    function openModal(p) {
+        document.getElementById('modalBody').innerHTML = modalHTML(p);
+        document.getElementById('productModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        /* size pill selection */
+        document.querySelectorAll('.modal-size-pill').forEach(function (pill) {
+            pill.addEventListener('click', function () {
+                document.querySelectorAll('.modal-size-pill').forEach(function (pp) { pp.classList.remove('active'); });
+                pill.classList.add('active');
+            });
+        });
+    }
+
+    window.closeModal = function () {
+        document.getElementById('productModal').classList.remove('open');
+        document.body.style.overflow = '';
+    };
+
+    /* close on overlay click */
+    document.getElementById('productModal').addEventListener('click', function (e) {
+        if (e.target === e.currentTarget) window.closeModal();
+    });
+    document.getElementById('modalClose').addEventListener('click', window.closeModal);
+
+    /* close on ESC */
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') window.closeModal();
+    });
+
+    /* ════════════════════════════════════════
+       NAVBAR SCROLL
+    ════════════════════════════════════════ */
+    var navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function () {
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    /* ════════════════════════════════════════
+       HAMBURGER
+    ════════════════════════════════════════ */
+    var hamburger  = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', function () {
+        var open = mobileMenu.classList.toggle('open');
+        hamburger.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            hamburger.classList.remove('open');
+        });
+    });
+
+    /* ════════════════════════════════════════
+       FILTER BUTTONS
+    ════════════════════════════════════════ */
+    document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            activeFilter = btn.dataset.cat;
+            fetchProducts();
+        });
+    });
+
+    /* ════════════════════════════════════════
+       SEARCH  (debounced 300ms)
+    ════════════════════════════════════════ */
+    document.getElementById('searchInput').addEventListener('input', function (e) {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+            searchQuery = e.target.value.trim();
+            fetchProducts();
+        }, 300);
+    });
+
+    /* ════════════════════════════════════════
+       INIT
+    ════════════════════════════════════════ */
+    fetchProducts();
+
+})();
+</script>
+
+</body>
+</html>

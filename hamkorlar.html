@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamkorlar — DAEWOO PACK</title>
+    <meta name="description" content="DAEWOO PACK hamkorlari: UzBat, Pepsi Uzbekistan va O'zbekistonning yetakchi kompaniyalari bilan uzoq muddatli hamkorlik.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           CUSTOM PROPERTIES
+        ============================================================ */
+        :root {
+            --bg:        #0D1B2A;
+            --bg-2:      #0a1622;
+            --bg-card:   #132030;
+            --fc-bg:     #161F2E;
+            --gold:      #E8A020;
+            --gold-dim:  rgba(232, 160, 32, 0.16);
+            --gold-line: rgba(232, 160, 32, 0.25);
+            --cream:     #F4F1EC;
+            --muted:     rgba(244, 241, 236, 0.55);
+            --white:     #ffffff;
+            --t:         0.3s ease;
+            --font-h:    'Bebas Neue', cursive;
+            --font-b:    'Nunito', sans-serif;
+            --nav-h:     72px;
+        }
+
+        /* ============================================================
+           RESET & BASE
+        ============================================================ */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: var(--font-b);
+            background: var(--bg);
+            color: var(--cream);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; }
+        blockquote { margin: 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        /* ============================================================
+           BUTTONS
+        ============================================================ */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: .85rem 2.2rem;
+            font-family: var(--font-b); font-weight: 800; font-size: .9rem;
+            letter-spacing: .4px; border-radius: 3px; border: 2px solid transparent;
+            transition: var(--t); white-space: nowrap; cursor: pointer;
+        }
+        .btn-gold  { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+        .btn-gold:hover  { background: transparent; color: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,160,32,.3); }
+        .btn-ghost { background: transparent; color: var(--cream); border-color: rgba(244,241,236,.35); }
+        .btn-ghost:hover { border-color: var(--cream); transform: translateY(-2px); }
+        .btn-dark  { background: var(--bg); color: var(--white); border-color: var(--bg); }
+        .btn-dark:hover { background: transparent; color: var(--bg); transform: translateY(-2px); }
+        .btn-dark-outline { background: transparent; color: var(--bg); border-color: var(--bg); }
+        .btn-dark-outline:hover { background: var(--bg); color: var(--gold); }
+
+        /* ============================================================
+           SHARED TYPOGRAPHY
+        ============================================================ */
+        .section-tag   { display:inline-block; color:var(--gold); font-size:.75rem; font-weight:800; letter-spacing:4px; text-transform:uppercase; margin-bottom:.75rem; }
+        .section-title { font-family:var(--font-h); font-size:clamp(2.2rem,4vw,3.4rem); color:var(--white); letter-spacing:2px; line-height:1.05; }
+        .section-sub   { color:var(--muted); font-size:.95rem; margin-top:.9rem; max-width:560px; line-height:1.65; }
+        .gold-divider  { width:48px; height:2px; background:var(--gold); margin:1rem 0; }
+        .gold-divider.center { margin:1rem auto; }
+        .section-header { margin-bottom:3.5rem; }
+        .section-header.centered { text-align:center; }
+        .section-header.centered .section-sub { margin:1rem auto 0; }
+        .detail-label  { display:block; font-size:.68rem; font-weight:800; color:var(--muted); letter-spacing:2.5px; text-transform:uppercase; margin-bottom:.3rem; }
+
+        /* ============================================================
+           INDUSTRY BADGES
+        ============================================================ */
+        .ind-badge {
+            display: inline-block; font-size:.65rem; font-weight:800;
+            letter-spacing:2px; text-transform:uppercase;
+            padding:.22rem .8rem; border-radius:2px;
+        }
+        .ind-tamaki     { background:rgba(217,119,6,.18);   color:#FBBF24; border:1px solid rgba(217,119,6,.4); }
+        .ind-ichimlik   { background:rgba(37,99,235,.18);   color:#93C5FD; border:1px solid rgba(37,99,235,.4); }
+        .ind-oziq-ovqat { background:rgba(5,150,105,.18);   color:#6EE7B7; border:1px solid rgba(5,150,105,.4); }
+        .ind-sanoat     { background:rgba(100,116,139,.18); color:#94A3B8; border:1px solid rgba(100,116,139,.4); }
+        .ind-boshqa     { background:rgba(124,58,237,.18);  color:#C4B5FD; border:1px solid rgba(124,58,237,.4); }
+
+        /* ============================================================
+           NAVBAR
+        ============================================================ */
+        .navbar {
+            position: fixed; inset: 0 0 auto; z-index: 900;
+            height: var(--nav-h);
+            padding: 0 2.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: background .3s ease, box-shadow .3s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(10,22,34,.97);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 4px 30px rgba(0,0,0,.4);
+            border-bottom: 1px solid var(--gold-line);
+        }
+        .nav-logo { font-family:var(--font-h); font-size:1.75rem; color:var(--gold); letter-spacing:3px; }
+        .nav-center { display:flex; gap:2.25rem; align-items:center; }
+        .nav-center a {
+            font-size:.85rem; font-weight:700; color:var(--cream);
+            letter-spacing:.5px; position:relative; transition:color var(--t);
+        }
+        .nav-center a::after { content:''; position:absolute; left:0; bottom:-5px; width:0; height:2px; background:var(--gold); transition:width var(--t); }
+        .nav-center a:hover, .nav-center a.active { color:var(--gold); }
+        .nav-center a.active::after, .nav-center a:hover::after { width:100%; }
+        .nav-cta { padding:.5rem 1.35rem; font-size:.85rem; font-weight:800; color:var(--gold); border:2px solid var(--gold); border-radius:3px; transition:var(--t); }
+        .nav-cta:hover { background:var(--gold); color:var(--bg); }
+
+        .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+        .hamburger span { display:block; width:26px; height:2px; background:var(--gold); border-radius:2px; transition:var(--t); }
+        .hamburger.open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+        .hamburger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+        .hamburger.open span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+
+        .mobile-menu {
+            display:none; position:absolute; top:100%; left:0; right:0;
+            background:rgba(10,22,34,.98); backdrop-filter:blur(14px);
+            border-bottom:1px solid var(--gold-line); padding:0 2rem;
+            max-height:0; overflow:hidden; transition:max-height .4s ease, padding .4s ease;
+        }
+        .mobile-menu.open { max-height:400px; padding:1.5rem 2rem; }
+        .mobile-menu a { display:block; padding:.7rem 0; font-size:1rem; font-weight:700; color:var(--cream); border-bottom:1px solid rgba(255,255,255,.05); transition:color var(--t); }
+        .mobile-menu a:hover, .mobile-menu a.active { color:var(--gold); }
+
+        /* ============================================================
+           PAGE HERO  (40vh, diagonal lines)
+        ============================================================ */
+        .page-hero {
+            height: 40vh; min-height: 340px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            background: var(--bg);
+            padding-top: var(--nav-h);
+        }
+
+        /* Diagonal hatching SVG pattern */
+        .hero-diag {
+            position: absolute; inset: -100px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cline x1='0' y1='40' x2='40' y2='0' stroke='rgba(232%2C160%2C32%2C0.055)' stroke-width='1'/%3E%3C/svg%3E");
+            background-size: 40px 40px;
+            animation: diagMove 30s linear infinite;
+        }
+        @keyframes diagMove { from{transform:translate(0,0)} to{transform:translate(40px,40px)} }
+
+        .hero-vignette {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 35%, rgba(13,27,42,.85) 100%);
+        }
+
+        .hero-content {
+            position: relative; z-index: 2;
+            text-align: center; padding: 0 2rem;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex; align-items: center; gap:.5rem;
+            font-size: .78rem; font-weight: 700; color: var(--muted);
+            letter-spacing: 1px; margin-bottom: 1.25rem;
+        }
+        .breadcrumb a { color: var(--gold); transition: opacity var(--t); }
+        .breadcrumb a:hover { opacity: .75; }
+        .breadcrumb-sep { opacity: .4; }
+
+        /* Title */
+        .page-title {
+            font-family: var(--font-h);
+            font-size: clamp(2.8rem, 6vw, 4.75rem);
+            color: var(--white); letter-spacing: 3px; line-height: 1.02;
+        }
+        .page-title em { font-style: normal; color: var(--gold); }
+
+        .page-subtitle {
+            font-size: .95rem; color: var(--muted); margin-top: .9rem;
+            font-weight: 400; line-height: 1.65;
+        }
+
+        /* Hero mini-stats */
+        .hero-mini-stats {
+            display: flex; align-items: center; gap: 0;
+            margin-top: 2rem;
+            background: rgba(0,0,0,.3);
+            border: 1px solid var(--gold-line);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .hms-item {
+            display: flex; flex-direction: column; align-items: center;
+            padding: .85rem 2rem;
+        }
+        .hms-num {
+            font-family: var(--font-h); font-size: 1.6rem; color: var(--gold);
+            letter-spacing: 1px; line-height: 1;
+        }
+        .hms-lbl {
+            font-size: .68rem; font-weight: 800; color: var(--muted);
+            letter-spacing: 2px; text-transform: uppercase; margin-top: .2rem;
+        }
+        .hms-sep { width: 1px; height: 40px; background: var(--gold-line); flex-shrink: 0; }
+
+        /* ============================================================
+           FEATURED PARTNERS
+        ============================================================ */
+        .featured-section {
+            padding: 6rem 2rem;
+            background: var(--bg-2);
+            border-top: 1px solid var(--gold-line);
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Featured card */
+        .fc {
+            background: var(--fc-bg);
+            border: 1px solid var(--gold-line);
+            border-left: 6px solid var(--gold);
+            padding: 2.5rem;
+            display: flex; flex-direction: column; gap: 1.5rem;
+            transition: transform var(--t), box-shadow var(--t);
+            position: relative;
+        }
+        .fc:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 60px rgba(232,160,32,.18);
+        }
+
+        /* Card top row */
+        .fc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+
+        .fc-name {
+            font-family: var(--font-h); font-size: 3rem; color: var(--gold);
+            letter-spacing: 4px; line-height: 1;
+        }
+        .fc-name-ru {
+            font-size: .78rem; color: var(--muted); letter-spacing: 2px; margin-top: .3rem;
+        }
+
+        .fc-desc { font-size: .9rem; color: var(--muted); line-height: 1.65; }
+
+        /* Stats grid inside card */
+        .fc-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: .75rem;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.07);
+            padding: 1.25rem 1rem;
+            border-radius: 2px;
+        }
+        .fc-stat-val { font-size:.95rem; font-weight:700; color:var(--cream); }
+        .fc-stat-val.gold { color: var(--gold); }
+
+        /* Product type pills */
+        .fc-products { display: flex; flex-direction: column; gap: .5rem; }
+        .fc-pills { display: flex; flex-wrap: wrap; gap: .45rem; }
+        .prod-pill {
+            font-size: .7rem; font-weight: 800; color: var(--gold);
+            background: var(--gold-dim); border: 1px solid var(--gold-line);
+            padding: .25rem .8rem; border-radius: 20px; letter-spacing: .5px;
+        }
+
+        /* Testimonial blockquote */
+        .fc-quote {
+            background: rgba(0,0,0,.22);
+            border-left: 3px solid var(--gold);
+            padding: 1.35rem 1.25rem;
+            margin-top: auto;
+        }
+        .quote-mark {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 3.5rem; line-height: .6;
+            color: var(--gold); display: block;
+            margin-bottom: .6rem; opacity: .8;
+        }
+        .quote-text {
+            font-style: italic; color: var(--cream);
+            font-size: .88rem; line-height: 1.7;
+            margin-bottom: .85rem;
+        }
+        .quote-author strong { display: block; font-size: .85rem; color: var(--white); font-weight: 800; }
+        .quote-author span   { font-size: .78rem; color: var(--muted); }
+
+        /* ── Featured skeleton ── */
+        .fc-skeleton {
+            background: var(--fc-bg);
+            border: 1px solid rgba(232,160,32,.1);
+            border-left: 6px solid rgba(232,160,32,.15);
+            padding: 2.5rem;
+            display: flex; flex-direction: column; gap: 1.5rem;
+        }
+
+        /* ============================================================
+           ALL PARTNERS GRID
+        ============================================================ */
+        .all-partners {
+            padding: 6rem 2rem;
+            background: var(--bg);
+            border-top: 1px solid var(--gold-line);
+        }
+
+        /* Filter pills */
+        .filter-row {
+            display: flex; gap: .5rem; flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+        .filter-btn {
+            padding: .4rem 1.1rem;
+            font-family: var(--font-b); font-size: .78rem; font-weight: 800;
+            letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted);
+            border: 1px solid rgba(255,255,255,.12); border-radius: 20px;
+            cursor: pointer; transition: var(--t); background: transparent;
+        }
+        .filter-btn:hover { color: var(--cream); border-color: rgba(255,255,255,.3); }
+        .filter-btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+
+        /* Partners grid */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+
+        /* Mini card */
+        .p-mini {
+            background: var(--fc-bg);
+            border: 1px solid var(--gold-line);
+            border-top: 2px solid var(--gold);
+            padding: 1.5rem;
+            transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+        }
+        .p-mini:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 14px 40px rgba(232,160,32,.14);
+        }
+
+        .pc-name {
+            font-family: var(--font-h); font-size: 1.2rem;
+            color: var(--white); letter-spacing: 1px; margin-bottom: .5rem;
+            line-height: 1.1;
+        }
+        .pc-since { font-size: .78rem; color: var(--muted); margin-top: .6rem; }
+        .pc-years { font-size: .82rem; font-weight: 700; color: var(--gold); margin-top: .2rem; }
+        .pc-volume {
+            font-size: .75rem; color: rgba(244,241,236,.4);
+            margin-top: .4rem; font-weight: 600;
+        }
+
+        /* ── Mini card skeleton ── */
+        .pm-skeleton {
+            background: var(--fc-bg);
+            border: 1px solid rgba(232,160,32,.08);
+            border-top: 2px solid rgba(232,160,32,.15);
+            padding: 1.5rem;
+        }
+
+        /* ── Skeleton blocks ── */
+        .sk-block {
+            border-radius: 3px;
+            background: linear-gradient(90deg, #1a2535 25%, #22304a 50%, #1a2535 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.6s ease-in-out infinite;
+        }
+        @keyframes shimmer { from{background-position:200% 0} to{background-position:-200% 0} }
+
+        /* empty state */
+        .empty-state {
+            grid-column: 1/-1; text-align: center;
+            padding: 4rem 2rem; color: var(--muted);
+        }
+        .empty-state svg { opacity: .25; margin-bottom: 1rem; }
+        .empty-state h3 { font-family: var(--font-h); font-size: 1.6rem; color: var(--cream); letter-spacing: 2px; margin-bottom: .5rem; }
+
+        /* ============================================================
+           TRUST STATS BAR
+        ============================================================ */
+        .trust-stats {
+            background: var(--bg-2);
+            border-top: 1px solid var(--gold-line);
+            border-bottom: 1px solid var(--gold-line);
+            padding: 3.5rem 2rem;
+        }
+        .trust-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+        }
+        .trust-cell {
+            text-align: center; padding: 1.25rem 1.5rem; position: relative;
+            opacity: 0; transform: translateY(20px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+        .trust-cell.visible { opacity: 1; transform: translateY(0); }
+        .trust-cell:not(:last-child)::after {
+            content:''; position:absolute; right:0; top:20%; bottom:20%;
+            width:1px; background:linear-gradient(to bottom, transparent, var(--gold), transparent); opacity:.5;
+        }
+        .trust-num { font-family:var(--font-h); font-size:3.6rem; color:var(--gold); line-height:1; letter-spacing:1px; }
+        .trust-lbl { font-size:.78rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; margin-top:.4rem; }
+
+        /* ============================================================
+           BECOME PARTNER CTA
+        ============================================================ */
+        .partner-cta {
+            background: var(--gold);
+            padding: 5.5rem 2rem; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .partner-cta::before {
+            content:''; position:absolute; inset:0;
+            background-image:
+                linear-gradient(rgba(13,27,42,.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(13,27,42,.07) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .partner-cta .container { position: relative; }
+
+        .cta-title { font-family:var(--font-h); font-size:clamp(2rem,4.5vw,3.5rem); color:var(--bg); letter-spacing:3px; margin-bottom:.9rem; line-height:1.05; }
+        .cta-desc  { color:rgba(13,27,42,.65); font-size:1rem; font-weight:600; max-width:580px; margin:0 auto 2.25rem; line-height:1.65; }
+        .cta-btns  { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+        /* ============================================================
+           FOOTER
+        ============================================================ */
+        .footer { background:#070e17; padding:5rem 2rem 0; border-top:1px solid var(--gold-line); }
+        .footer-grid {
+            max-width:1200px; margin:0 auto;
+            display:grid; grid-template-columns:2fr 1fr 1.6fr; gap:4rem;
+            padding-bottom:4rem; border-bottom:1px solid rgba(255,255,255,.07);
+        }
+        .footer-logo    { font-family:var(--font-h); font-size:2rem; color:var(--gold); letter-spacing:3px; margin-bottom:1rem; }
+        .footer-tagline { color:var(--muted); font-size:.875rem; line-height:1.75; max-width:290px; margin-bottom:1.75rem; }
+        .footer-ig {
+            display:inline-flex; align-items:center; gap:.5rem;
+            color:var(--gold); font-size:.8rem; font-weight:800; letter-spacing:1.5px;
+            border:1px solid var(--gold-line); padding:.4rem 1.1rem; border-radius:3px; transition:var(--t);
+        }
+        .footer-ig:hover { background:var(--gold-dim); border-color:var(--gold); }
+        .footer-col h4 { font-family:var(--font-h); font-size:1.05rem; color:var(--white); letter-spacing:2px; margin-bottom:1.5rem; padding-bottom:.6rem; border-bottom:1px solid var(--gold-line); }
+        .footer-nav-list { display:flex; flex-direction:column; gap:.7rem; }
+        .footer-nav-list a { color:var(--muted); font-size:.875rem; transition:color var(--t); }
+        .footer-nav-list a:hover { color:var(--gold); }
+        .contact-row { display:flex; gap:.85rem; align-items:flex-start; margin-bottom:1.1rem; }
+        .c-icon { font-size:1rem; flex-shrink:0; margin-top:2px; }
+        .c-text { color:var(--muted); font-size:.875rem; line-height:1.55; }
+        .c-text a { color:var(--muted); transition:color var(--t); }
+        .c-text a:hover { color:var(--gold); }
+        .footer-bottom {
+            max-width:1200px; margin:0 auto; padding:1.5rem 0 2rem;
+            display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem;
+            color:rgba(244,241,236,.22); font-size:.8rem;
+        }
+
+        /* ============================================================
+           SCROLL-REVEAL UTILITY
+        ============================================================ */
+        .reveal {
+            opacity: 0; transform: translateY(28px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ============================================================
+           RESPONSIVE — 992px
+        ============================================================ */
+        @media (max-width: 992px) {
+            .featured-grid   { grid-template-columns: 1fr; }
+            .partners-grid   { grid-template-columns: repeat(2, 1fr); }
+            .fc-stats        { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid     { grid-template-columns: 1fr 1fr; }
+            .footer-grid > .footer-brand { grid-column: 1/-1; }
+        }
+
+        /* ============================================================
+           RESPONSIVE — 768px
+        ============================================================ */
+        @media (max-width: 768px) {
+            .nav-center, .nav-cta { display: none; }
+            .hamburger { display: flex; }
+            .mobile-menu { display: block; }
+
+            .hero-mini-stats { flex-wrap: wrap; }
+            .hms-sep { display: none; }
+
+            .trust-inner { grid-template-columns: repeat(2, 1fr); }
+            .trust-cell:nth-child(2)::after { display: none; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+
+        /* ============================================================
+           RESPONSIVE — 480px
+        ============================================================ */
+        @media (max-width: 480px) {
+            .navbar { padding: 0 1.25rem; }
+            .page-title { font-size: 2.4rem; }
+            .partners-grid { grid-template-columns: 1fr; }
+            .cta-btns { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 280px; }
+            .trust-inner { grid-template-columns: 1fr 1fr; }
+            .trust-cell::after { display: none !important; }
+            .trust-num { font-size: 2.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================================================================
+     NAVBAR
+================================================================ -->
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">DAEWOO PACK</a>
+
+    <ul class="nav-center">
+        <li><a href="mahsulotlar.html">Mahsulotlar</a></li>
+        <li><a href="hamkorlar.html" class="active">Hamkorlar</a></li>
+        <li><a href="index.html#why">Ishlab chiqarish</a></li>
+        <li><a href="index.html#footer">Haqimizda</a></li>
+    </ul>
+
+    <a href="index.html#footer" class="nav-cta">Bog&lsquo;lanish</a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="mahsulotlar.html">Mahsulotlar</a>
+        <a href="hamkorlar.html" class="active">Hamkorlar</a>
+        <a href="index.html#why">Ishlab chiqarish</a>
+        <a href="index.html#footer">Haqimizda</a>
+    </div>
+</nav>
+
+
+<!-- ================================================================
+     PAGE HERO  (40vh, diagonal line pattern)
+================================================================ -->
+<section class="page-hero">
+    <div class="hero-diag"></div>
+    <div class="hero-vignette"></div>
+
+    <div class="hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Bosh sahifa</a>
+            <span class="breadcrumb-sep">&rsaquo;</span>
+            <span>Hamkorlar</span>
+        </nav>
+
+        <h1 class="page-title">
+            BIZNING <em>HAMKOR</em>LARIMIZ
+        </h1>
+        <p class="page-subtitle">O&lsquo;zbekistonning yetakchi kompaniyalari bizga ishonadi</p>
+
+        <!-- Mini stats strip -->
+        <div class="hero-mini-stats">
+            <div class="hms-item">
+                <span class="hms-num">50+</span>
+                <span class="hms-lbl">Yirik Hamkor</span>
+            </div>
+            <div class="hms-sep"></div>
+            <div class="hms-item">
+                <span class="hms-num">15+</span>
+                <span class="hms-lbl">Yil Tajriba</span>
+            </div>
+            <div class="hms-sep"></div>
+            <div class="hms-item">
+                <span class="hms-num">3</span>
+                <span class="hms-lbl">ta Yirik Soha</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     FEATURED PARTNERS
+================================================================ -->
+<section class="featured-section" id="featured">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">Premium Hamkorlar</span>
+            <h2 class="section-title">ASOSIY HAMKORLAR</h2>
+            <div class="gold-divider"></div>
+            <p class="section-sub">
+                O&lsquo;zbekiston sanoatining yirik vakillari bilan uzoq muddatli
+                va ishonchli hamkorlik aloqalari
+            </p>
+        </div>
+
+        <div class="featured-grid" id="featuredGrid">
+            <!-- populated by JS -->
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     ALL PARTNERS GRID
+================================================================ -->
+<section class="all-partners" id="allPartners">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">To&lsquo;liq Ro&lsquo;yxat</span>
+            <h2 class="section-title">BARCHA HAMKORLAR</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <!-- Filter pills -->
+        <div class="filter-row" role="group" aria-label="Soha filtri">
+            <button class="filter-btn active" data-ind="all">Barchasi</button>
+            <button class="filter-btn" data-ind="tamaki">Tamaki</button>
+            <button class="filter-btn" data-ind="ichimlik">Ichimlik</button>
+            <button class="filter-btn" data-ind="oziq-ovqat">Oziq-ovqat</button>
+            <button class="filter-btn" data-ind="sanoat">Sanoat</button>
+            <button class="filter-btn" data-ind="boshqa">Boshqa</button>
+        </div>
+
+        <div class="partners-grid" id="partnersGrid">
+            <!-- populated by JS -->
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     TRUST STATS BAR
+================================================================ -->
+<section class="trust-stats" id="trustStats">
+    <div class="trust-inner">
+        <div class="trust-cell" data-delay="0">
+            <div class="trust-num">
+                <span class="counter" data-target="15" data-suffix="+">0</span>
+            </div>
+            <div class="trust-lbl">Yil Tajriba</div>
+        </div>
+        <div class="trust-cell" data-delay="0.12">
+            <div class="trust-num">
+                <span class="counter" data-target="50" data-suffix="+">0</span>
+            </div>
+            <div class="trust-lbl">Hamkor Kompaniya</div>
+        </div>
+        <div class="trust-cell" data-delay="0.24">
+            <div class="trust-num">
+                <span class="counter" data-target="3" data-suffix="">0</span>
+            </div>
+            <div class="trust-lbl">ta Yirik Soha</div>
+        </div>
+        <div class="trust-cell" data-delay="0.36">
+            <div class="trust-num">
+                <span class="counter" data-target="99" data-suffix=".8%">0</span>
+            </div>
+            <div class="trust-lbl">Mijoz Qoniqishi</div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     BECOME PARTNER CTA
+================================================================ -->
+<section class="partner-cta">
+    <div class="container">
+        <h2 class="cta-title reveal">HAMKORLIKKA QIZIQYAPSIZMI?</h2>
+        <p class="cta-desc reveal">
+            Biz yangi hamkorlar bilan ishlashga doimo tayyormiz.
+            Mahsulotlarimiz sifati va yetkazib berish muddatlarimiz haqida bilib oling.
+        </p>
+        <div class="cta-btns reveal">
+            <a href="aloqa.html" class="btn btn-dark">Bog&lsquo;lanish</a>
+            <a href="mahsulotlar.html" class="btn btn-dark-outline">Mahsulotlarni Ko&lsquo;rish</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="footer-logo">DAEWOO PACK</div>
+            <p class="footer-tagline">
+                Стабильная, надежная компания, чутко реагирующая на
+                изменения рыночной конъюнктуры и потребности партнеров.
+            </p>
+            <a href="https://instagram.com/daewoopack.uz" target="_blank" rel="noopener" class="footer-ig">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5"/>
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+                @daewoopack.uz
+            </a>
+        </div>
+
+        <div class="footer-col">
+            <h4>SAHIFALAR</h4>
+            <ul class="footer-nav-list">
+                <li><a href="mahsulotlar.html">Mahsulotlar</a></li>
+                <li><a href="hamkorlar.html">Hamkorlar</a></li>
+                <li><a href="index.html#why">Ishlab chiqarish</a></li>
+                <li><a href="index.html#footer">Haqimizda</a></li>
+                <li><a href="index.html#footer">Bog&lsquo;lanish</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>BOG&lsquo;LANISH</h4>
+            <div class="contact-row">
+                <span class="c-icon">📍</span>
+                <div class="c-text">Бектемирский р-н, ул. Ю. Чирчик 72<br>Toshkent, 100182</div>
+            </div>
+            <div class="contact-row">
+                <span class="c-icon">📞</span>
+                <div class="c-text"><a href="tel:+998900170109">+998 90 017 01 09</a></div>
+            </div>
+            <div class="contact-row">
+                <span class="c-icon">📸</span>
+                <div class="c-text"><a href="https://instagram.com/daewoopack.uz" target="_blank" rel="noopener">@daewoopack.uz</a></div>
+            </div>
+            <div class="contact-row">
+                <span class="c-icon">🕐</span>
+                <div class="c-text">
+                    Dush&ndash;Juma: 8:00&ndash;17:00<br>
+                    Shanba: 9:00&ndash;15:00<br>
+                    Yakshanba: Dam olish
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>&copy; 2025 DAEWOO PACK. Barcha huquqlar himoyalangan.</span>
+        <span>ИП ООО &ldquo;DAEWOO PACK&rdquo; &middot; Toshkent, O&lsquo;zbekiston</span>
+    </div>
+</footer>
+
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+(function () {
+    'use strict';
+
+    /* ── Config ── */
+    const API_BASE = 'http://localhost:5000';
+    const YEAR     = new Date().getFullYear();
+
+    /* ── Industry labels ── */
+    const IND_LABEL = {
+        tamaki: 'Tamaki', ichimlik: 'Ichimlik', 'oziq-ovqat': 'Oziq-ovqat',
+        sanoat: 'Sanoat', boshqa: 'Boshqa',
+    };
+
+    /* ── Fallback data ── */
+    const FB_FEATURED = [
+        {
+            id:'fb1', name:'UzBat', nameRu:'УзБАТ', industry:'tamaki', isFeatured:true,
+            description:"O'zbekistonning yetakchi tamaki mahsulotlari ishlab chiqaruvchisi",
+            since:2010,
+            productTypes:['Tamaki qutisi standard','Tamaki qutisi premium','Transport qadoqlash'],
+            annualVolume:'3,000,000+ quti/yil',
+            testimonial:{ text:"Daewoo Pack bilan hamkorlik bizning ishlab chiqarish sifatimizni sezilarli oshirdi. Yetkazib berish muddatlari va sifat nazorati eng yuqori darajada.", author:'Abdullayev Jasur', position:"Xarid bo'limi boshlig'i" },
+        },
+        {
+            id:'fb2', name:'Pepsi Uzbekistan', nameRu:'Пепси Узбекистан', industry:'ichimlik', isFeatured:true,
+            description:"O'zbekistondagi Pepsi brendining rasmiy ishlab chiqaruvchisi",
+            since:2015,
+            productTypes:['Transport qutisi','Shisha qadoqlash','Can qadoqlash'],
+            annualVolume:'5,000,000+ quti/yil',
+            testimonial:{ text:"Yuqori sifat va o'z vaqtida yetkazib berish — Daewoo Pack ning asosiy ustunligi. Biz ular bilan uzoq muddatli hamkorlikni davom ettiramiz.", author:'Karimova Nilufar', position:'Logistika menejeri' },
+        },
+    ];
+
+    const FB_ALL = [
+        ...FB_FEATURED,
+        { id:'fb3', name:'Hamkor Kompaniya A', industry:'oziq-ovqat', isFeatured:false, since:2018, productTypes:['Oziq-ovqat qutisi'], annualVolume:'500,000+ quti/yil' },
+        { id:'fb4', name:'Hamkor Kompaniya B', industry:'sanoat',     isFeatured:false, since:2019, productTypes:['Sanoat qadoqlash'],  annualVolume:'200,000+ quti/yil' },
+        { id:'fb5', name:'Hamkor Kompaniya C', industry:'boshqa',     isFeatured:false, since:2020, productTypes:['Custom qadoqlash'],  annualVolume:'100,000+ quti/yil' },
+    ];
+
+    /* ── State ── */
+    let activeIndustry = 'all';
+    let allPartnersCache = [];
+
+    /* ── Utility ── */
+    function esc(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    /* ════════════════════════════════════════
+       FEATURED SECTION
+    ════════════════════════════════════════ */
+
+    function featuredSkeletonHTML() {
+        return Array(2).fill(0).map(() => `
+            <div class="fc-skeleton">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem">
+                    <div>
+                        <div class="sk-block" style="height:42px;width:160px;margin-bottom:.4rem"></div>
+                        <div class="sk-block" style="height:14px;width:90px"></div>
+                    </div>
+                    <div class="sk-block" style="height:22px;width:70px"></div>
+                </div>
+                <div class="sk-block" style="height:14px;width:100%"></div>
+                <div class="sk-block" style="height:14px;width:75%"></div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;padding:1.25rem;background:rgba(255,255,255,.03);border-radius:2px">
+                    <div><div class="sk-block" style="height:11px;width:70%;margin-bottom:.35rem"></div><div class="sk-block" style="height:18px;width:90%"></div></div>
+                    <div><div class="sk-block" style="height:11px;width:70%;margin-bottom:.35rem"></div><div class="sk-block" style="height:18px;width:90%"></div></div>
+                    <div><div class="sk-block" style="height:11px;width:70%;margin-bottom:.35rem"></div><div class="sk-block" style="height:18px;width:90%"></div></div>
+                </div>
+                <div class="sk-block" style="height:80px;width:100%"></div>
+            </div>
+        `).join('');
+    }
+
+    function featuredCardHTML(p) {
+        const years   = YEAR - p.since;
+        const pills   = (p.productTypes || []).map(t => `<span class="prod-pill">${esc(t)}</span>`).join('');
+        const quoteEl = p.testimonial && p.testimonial.text ? `
+            <blockquote class="fc-quote">
+                <span class="quote-mark">&ldquo;</span>
+                <p class="quote-text">${esc(p.testimonial.text)}</p>
+                <footer class="quote-author">
+                    <strong>${esc(p.testimonial.author)}</strong>
+                    <span>${esc(p.testimonial.position)}</span>
+                </footer>
+            </blockquote>` : '';
+
+        return `
+        <article class="fc">
+            <div class="fc-top">
+                <div>
+                    <div class="fc-name">${esc(p.name)}</div>
+                    ${p.nameRu ? `<div class="fc-name-ru">${esc(p.nameRu)}</div>` : ''}
+                </div>
+                <span class="ind-badge ind-${esc(p.industry)}">${esc(IND_LABEL[p.industry] || p.industry)}</span>
+            </div>
+
+            ${p.description ? `<p class="fc-desc">${esc(p.description)}</p>` : ''}
+
+            <div class="fc-stats">
+                <div>
+                    <span class="detail-label">Hamkorlik boshlangan</span>
+                    <div class="fc-stat-val">${p.since ? p.since + '-yildan' : '—'}</div>
+                </div>
+                <div>
+                    <span class="detail-label">Hamkorlik davri</span>
+                    <div class="fc-stat-val">${years} yil</div>
+                </div>
+                <div>
+                    <span class="detail-label">Yillik hajm</span>
+                    <div class="fc-stat-val gold">${esc(p.annualVolume || '—')}</div>
+                </div>
+            </div>
+
+            ${pills ? `
+            <div class="fc-products">
+                <span class="detail-label">Mahsulot turlari:</span>
+                <div class="fc-pills">${pills}</div>
+            </div>` : ''}
+
+            ${quoteEl}
+        </article>`;
+    }
+
+    async function fetchFeatured() {
+        document.getElementById('featuredGrid').innerHTML = featuredSkeletonHTML();
+        try {
+            const res  = await fetch(API_BASE + '/api/partners?featured=true');
+            if (!res.ok) throw new Error(res.status);
+            const json = await res.json();
+            const data = json.data && json.data.length ? json.data : FB_FEATURED;
+            document.getElementById('featuredGrid').innerHTML = data.map(featuredCardHTML).join('');
+        } catch (_) {
+            document.getElementById('featuredGrid').innerHTML = FB_FEATURED.map(featuredCardHTML).join('');
+        }
+    }
+
+    /* ════════════════════════════════════════
+       ALL PARTNERS GRID
+    ════════════════════════════════════════ */
+
+    function miniSkeletonHTML(n) {
+        return Array(n).fill(0).map(() => `
+            <div class="pm-skeleton">
+                <div class="sk-block" style="height:22px;width:75%;margin-bottom:.5rem"></div>
+                <div class="sk-block" style="height:18px;width:55%"></div>
+                <div class="sk-block" style="height:13px;width:65%;margin-top:.6rem"></div>
+                <div class="sk-block" style="height:13px;width:50%;margin-top:.2rem"></div>
+            </div>
+        `).join('');
+    }
+
+    function miniCardHTML(p) {
+        const years = YEAR - (p.since || YEAR);
+        return `
+        <article class="p-mini">
+            <div class="pc-name">${esc(p.name)}</div>
+            <span class="ind-badge ind-${esc(p.industry)}">${esc(IND_LABEL[p.industry] || p.industry)}</span>
+            <div class="pc-since">${p.since ? p.since + '-yildan' : ''}</div>
+            <div class="pc-years">${years} yillik hamkorlik</div>
+            ${p.annualVolume ? `<div class="pc-volume">${esc(p.annualVolume)}</div>` : ''}
+        </article>`;
+    }
+
+    function renderPartners(list) {
+        const grid = document.getElementById('partnersGrid');
+        if (!list.length) {
+            grid.innerHTML = `
+                <div class="empty-state">
+                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    <h3>Hamkor topilmadi</h3>
+                    <p>Ushbu sohada hozircha hamkorlar yo&lsquo;q</p>
+                </div>`;
+            return;
+        }
+        grid.innerHTML = list.map(miniCardHTML).join('');
+    }
+
+    async function fetchAll(industry) {
+        document.getElementById('partnersGrid').innerHTML = miniSkeletonHTML(8);
+        try {
+            const params = new URLSearchParams();
+            if (industry && industry !== 'all') params.set('industry', industry);
+            const res  = await fetch(API_BASE + '/api/partners?' + params.toString());
+            if (!res.ok) throw new Error(res.status);
+            const json = await res.json();
+            allPartnersCache = json.data && json.data.length ? json.data : FB_ALL;
+            renderPartners(
+                industry && industry !== 'all'
+                    ? allPartnersCache.filter(p => p.industry === industry)
+                    : allPartnersCache
+            );
+        } catch (_) {
+            allPartnersCache = FB_ALL;
+            renderPartners(
+                industry && industry !== 'all'
+                    ? FB_ALL.filter(p => p.industry === industry)
+                    : FB_ALL
+            );
+        }
+    }
+
+    /* ════════════════════════════════════════
+       FILTER BUTTONS
+    ════════════════════════════════════════ */
+    document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            activeIndustry = btn.dataset.ind;
+            fetchAll(activeIndustry);
+        });
+    });
+
+    /* ════════════════════════════════════════
+       NAVBAR SCROLL
+    ════════════════════════════════════════ */
+    var navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function () {
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    /* ════════════════════════════════════════
+       HAMBURGER
+    ════════════════════════════════════════ */
+    var hamburger  = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', function () {
+        var open = mobileMenu.classList.toggle('open');
+        hamburger.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu.querySelectorAll('a').forEach(function (l) {
+        l.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            hamburger.classList.remove('open');
+        });
+    });
+
+    /* ════════════════════════════════════════
+       INTERSECTION OBSERVER — reveal + counters
+    ════════════════════════════════════════ */
+    var revealObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('visible');
+            revealObs.unobserve(entry.target);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { revealObs.observe(el); });
+
+    /* Trust stats cells */
+    var statObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el    = entry.target;
+            var delay = parseFloat(el.dataset.delay || 0) * 1000;
+            setTimeout(function () { el.classList.add('visible'); }, delay);
+            statObs.unobserve(el);
+        });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.trust-cell').forEach(function (el) { statObs.observe(el); });
+
+    /* Counter animation */
+    var counterObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el     = entry.target;
+            var target = parseInt(el.dataset.target, 10);
+            var suffix = el.dataset.suffix || '';
+            var dur    = 1800;
+            var start  = null;
+
+            function step(ts) {
+                if (!start) start = ts;
+                var progress = Math.min((ts - start) / dur, 1);
+                var ease     = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.floor(ease * target) + suffix;
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+            counterObs.unobserve(el);
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter').forEach(function (el) { counterObs.observe(el); });
+
+    /* ════════════════════════════════════════
+       INIT
+    ════════════════════════════════════════ */
+    fetchFeatured();
+    fetchAll('all');
+
+})();
+</script>
+
+</body>
+</html>
